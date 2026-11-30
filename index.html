@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>S M I - MONITEURS — Caisse Solidaire &amp; Profils</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpolygon points='60,12 104,36 60,60 16,36' fill='%23bae6fd'/%3E%3Cpolygon points='16,36 60,60 60,108 16,84' fill='%2338bdf8'/%3E%3Cpolygon points='60,60 104,36 104,84 60,108' fill='%23f472b6'/%3E%3Ctext x='38' y='72' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='34' font-weight='900'%3E3%3C/text%3E%3Ctext x='82' y='72' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='34' font-weight='900'%3ED%3C/text%3E%3C/svg%3E" />
     <style>
         /* =====================================================================
            PALETTE BLEU CIEL & ROSE CLAIR — THÈME CLAIR HAUT CONTRASTE
@@ -1038,45 +1039,113 @@
     <section id="auth-screen" class="auth-screen" aria-label="Authentification S M I - MONITEURS">
         <div class="auth-card">
             <div class="auth-brand">
-                <!-- Logo 3D isométrique inline en bleu ciel & rose clair affichant SMI -->
-                <svg width="54" height="54" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo 3D S M I - MONITEURS">
+                <!-- Nouveau Logo 3D isométrique en bleu ciel & rose clair avec "3D" en relief -->
+                <svg width="86" height="86" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo 3D S M I - MONITEURS">
                     <defs>
-                        <linearGradient id="authSkyTop" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#bae6fd" />
-                            <stop offset="100%" stop-color="#38bdf8" />
+                        <linearGradient id="authCubeSkyTop" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#e0f2fe" />
+                            <stop offset="100%" stop-color="#7dd3fc" />
                         </linearGradient>
-                        <linearGradient id="authSkySide" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#38bdf8" />
+                        <linearGradient id="authCubeSkyLeft" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#7dd3fc" />
                             <stop offset="100%" stop-color="#0284c7" />
                         </linearGradient>
-                        <linearGradient id="authPinkTop" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#fbcfe8" />
-                            <stop offset="100%" stop-color="#f472b6" />
+                        <linearGradient id="authCubeSkyRight" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#38bdf8" />
+                            <stop offset="100%" stop-color="#0369a1" />
                         </linearGradient>
-                        <linearGradient id="authPinkSide" x1="0" y1="0" x2="0" y2="1">
+                        <linearGradient id="authCubePinkTop" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fce7f3" />
+                            <stop offset="100%" stop-color="#f9a8d4" />
+                        </linearGradient>
+                        <linearGradient id="authCubePinkLeft" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#f9a8d4" />
+                            <stop offset="100%" stop-color="#ec4899" />
+                        </linearGradient>
+                        <linearGradient id="authCubePinkRight" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stop-color="#f472b6" />
                             <stop offset="100%" stop-color="#db2777" />
                         </linearGradient>
                     </defs>
-                    <ellipse cx="60" cy="106" rx="40" ry="7" fill="rgba(2,132,199,0.16)" />
-                    <g transform="translate(8, 34)">
-                        <polygon points="24,2 44,13 24,24 4,13" fill="url(#authSkyTop)" stroke="#ffffff" stroke-width="1.2" />
-                        <polygon points="4,13 24,24 24,48 4,37" fill="url(#authSkySide)" stroke="#ffffff" stroke-width="1.2" />
-                        <polygon points="24,24 44,13 44,37 24,48" fill="#0369a1" stroke="#ffffff" stroke-width="1.2" />
-                        <text x="14" y="37" fill="#ffffff" font-size="13" font-weight="900" transform="skewY(26)">S</text>
+
+                    <!-- Ombre portée douce sous l'assemblage 3D -->
+                    <ellipse cx="90" cy="146" rx="58" ry="10" fill="rgba(2, 132, 199, 0.14)" />
+
+                    <!-- Cube arrière sommet bleu ciel -->
+                    <g transform="translate(68, 12)">
+                        <polygon points="22,2 42,13 22,24 2,13" fill="url(#authCubeSkyTop)" stroke="#ffffff" stroke-width="1" />
+                        <polygon points="2,13 22,24 22,46 2,35" fill="url(#authCubeSkyLeft)" stroke="#ffffff" stroke-width="1" />
+                        <polygon points="22,24 42,13 42,35 22,46" fill="url(#authCubeSkyRight)" stroke="#ffffff" stroke-width="1" />
                     </g>
-                    <g transform="translate(68, 34)">
-                        <polygon points="24,2 44,13 24,24 4,13" fill="url(#authPinkTop)" stroke="#ffffff" stroke-width="1.2" />
-                        <polygon points="4,13 24,24 24,48 4,37" fill="url(#authPinkSide)" stroke="#ffffff" stroke-width="1.2" />
-                        <polygon points="24,24 44,13 44,37 24,48" fill="#be185d" stroke="#ffffff" stroke-width="1.2" />
-                        <text x="31" y="25" fill="#ffffff" font-size="13" font-weight="900" transform="skewY(-26)">I</text>
+
+                    <!-- Cube arrière gauche bleu ciel + mini-cube supérieur -->
+                    <g transform="translate(24, 30)">
+                        <polygon points="24,14 46,26 24,38 2,26" fill="url(#authCubeSkyTop)" stroke="#ffffff" stroke-width="1" />
+                        <polygon points="2,26 24,38 24,64 2,52" fill="url(#authCubeSkyLeft)" stroke="#ffffff" stroke-width="1" />
+                        <polygon points="24,38 46,26 46,52 24,64" fill="url(#authCubeSkyRight)" stroke="#ffffff" stroke-width="1" />
+                        <!-- Mini-cube supérieur -->
+                        <polygon points="24,2 36,9 24,16 12,9" fill="#e0f2fe" stroke="#ffffff" stroke-width="0.9" />
+                        <polygon points="12,9 24,16 24,28 12,21" fill="#38bdf8" stroke="#ffffff" stroke-width="0.9" />
+                        <polygon points="24,16 36,9 36,21 24,28" fill="#0284c7" stroke="#ffffff" stroke-width="0.9" />
                     </g>
-                    <g transform="translate(36, 12)">
-                        <polygon points="24,2 45,14 24,26 3,14" fill="#e0f2fe" stroke="#ffffff" stroke-width="1.5" />
-                        <polygon points="3,14 24,26 24,52 3,40" fill="url(#authSkySide)" stroke="#ffffff" stroke-width="1.5" />
-                        <polygon points="24,26 45,14 45,40 24,52" fill="url(#authPinkSide)" stroke="#ffffff" stroke-width="1.5" />
-                        <text x="11" y="39" fill="#ffffff" font-size="14" font-weight="900" transform="skewY(27)">M</text>
+
+                    <!-- Cube arrière droit rose clair + mini-cube supérieur -->
+                    <g transform="translate(108, 30)">
+                        <polygon points="24,14 46,26 24,38 2,26" fill="url(#authCubePinkTop)" stroke="#ffffff" stroke-width="1" />
+                        <polygon points="2,26 24,38 24,64 2,52" fill="url(#authCubePinkLeft)" stroke="#ffffff" stroke-width="1" />
+                        <polygon points="24,38 46,26 46,52 24,64" fill="url(#authCubePinkRight)" stroke="#ffffff" stroke-width="1" />
+                        <!-- Mini-cube supérieur -->
+                        <polygon points="24,2 36,9 24,16 12,9" fill="#fdf2f8" stroke="#ffffff" stroke-width="0.9" />
+                        <polygon points="12,9 24,16 24,28 12,21" fill="#f9a8d4" stroke="#ffffff" stroke-width="0.9" />
+                        <polygon points="24,16 36,9 36,21 24,28" fill="#ec4899" stroke="#ffffff" stroke-width="0.9" />
                     </g>
+
+                    <!-- Cube inférieur gauche (rose poudré) & inférieur droit (rose clair) -->
+                    <g transform="translate(22, 82)">
+                        <polygon points="22,2 42,13 22,24 2,13" fill="url(#authCubePinkTop)" stroke="#ffffff" stroke-width="1" />
+                        <polygon points="2,13 22,24 22,46 2,35" fill="#f472b6" stroke="#ffffff" stroke-width="1" />
+                        <polygon points="22,24 42,13 42,35 22,46" fill="#be185d" stroke="#ffffff" stroke-width="1" />
+                    </g>
+                    <g transform="translate(114, 82)">
+                        <polygon points="22,2 42,13 22,24 2,13" fill="url(#authCubePinkTop)" stroke="#ffffff" stroke-width="1" />
+                        <polygon points="2,13 22,24 22,46 2,35" fill="url(#authCubePinkLeft)" stroke="#ffffff" stroke-width="1" />
+                        <polygon points="22,24 42,13 42,35 22,46" fill="url(#authCubePinkRight)" stroke="#ffffff" stroke-width="1" />
+                    </g>
+
+                    <!-- Socle central bi-colore sous le cube principal -->
+                    <g transform="translate(64, 114)">
+                        <polygon points="26,2 50,14 26,26 2,14" fill="#e0f2fe" stroke="#ffffff" stroke-width="1" />
+                        <polygon points="2,14 26,26 26,34 2,22" fill="#0284c7" stroke="#ffffff" stroke-width="1" />
+                        <polygon points="26,26 50,14 50,22 26,34" fill="#db2777" stroke="#ffffff" stroke-width="1" />
+                    </g>
+
+                    <!-- CUBE CENTRAL PRINCIPAL PORTANT "3D" EN RELIEF -->
+                    <g transform="translate(46, 48)">
+                        <!-- Face supérieure ajourée -->
+                        <polygon points="44,2 84,24 44,46 4,24" fill="url(#authCubeSkyTop)" stroke="#ffffff" stroke-width="1.4" />
+                        <polygon points="44,11 68,24 44,37 20,24" fill="#0369a1" stroke="#bae6fd" stroke-width="1" />
+                        <polygon points="44,11 68,24 44,28" fill="#be185d" opacity="0.78" />
+
+                        <!-- Face gauche bleu ciel + chiffre "3" extrudé en 3D -->
+                        <polygon points="4,24 44,46 44,92 4,70" fill="url(#authCubeSkyLeft)" stroke="#ffffff" stroke-width="1.4" />
+                        <g transform="translate(12, 34) skewY(27)">
+                            <text x="3" y="34" fill="#075985" font-family="Arial Black, system-ui, sans-serif" font-size="35" font-weight="900">3</text>
+                            <text x="0" y="32" fill="#e0f2fe" stroke="#ffffff" stroke-width="0.8" font-family="Arial Black, system-ui, sans-serif" font-size="35" font-weight="900">3</text>
+                        </g>
+
+                        <!-- Face droite rose clair + lettre "D" extrudée en 3D -->
+                        <polygon points="44,46 84,24 84,70 44,92" fill="url(#authCubePinkTop)" stroke="#ffffff" stroke-width="1.4" />
+                        <g transform="translate(53, 55) skewY(-27)">
+                            <text x="-3" y="34" fill="#be185d" font-family="Arial Black, system-ui, sans-serif" font-size="35" font-weight="900">D</text>
+                            <text x="0" y="32" fill="#fce7f3" stroke="#ffffff" stroke-width="0.8" font-family="Arial Black, system-ui, sans-serif" font-size="35" font-weight="900">D</text>
+                        </g>
+                    </g>
+
+                    <!-- Signature typographique intégrée en bas du logo -->
+                    <text x="90" y="170" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="900" letter-spacing="0.6">
+                        <tspan fill="#0284c7">S M I - </tspan>
+                        <tspan fill="#db2777">MONITEURS</tspan>
+                    </text>
                 </svg>
 
                 <div>
@@ -1157,17 +1226,11 @@
                         </div>
                     </div>
 
-                    <div class="form-row-2">
-                        <div>
-                            <label class="field-label" for="act-role">Fonction / Rôle dans l'association (optionnel)</label>
-                            <input id="act-role" type="text" class="input-control" placeholder="Ex: Trésorier, Secrétaire, Membre..." />
-                        </div>
-                        <div>
-                            <label class="field-label" for="act-pass">Mot de passe (optionnel / au choix)</label>
-                            <div class="password-box">
-                                <input id="act-pass" type="password" class="input-control" placeholder="Facultatif (laisser vide si souhaité)" autocomplete="new-password" oninput="onActivationPassInput()" />
-                                <button type="button" class="btn-toggle-pass" onclick="togglePassField('act-pass', this)">Voir</button>
-                            </div>
+                    <div>
+                        <label class="field-label" for="act-pass">Mot de passe (optionnel / au choix)</label>
+                        <div class="password-box">
+                            <input id="act-pass" type="password" class="input-control" placeholder="Facultatif (laisser vide si souhaité)" autocomplete="new-password" oninput="onActivationPassInput()" />
+                            <button type="button" class="btn-toggle-pass" onclick="togglePassField('act-pass', this)">Voir</button>
                         </div>
                     </div>
 
@@ -1263,17 +1326,100 @@
         <header class="top-header">
             <div class="top-header-inner">
                 <div class="brand-left">
-                    <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo 3D S M I - MONITEURS">
-                        <polygon points="32,20 56,33 32,46 8,33" fill="#bae6fd" stroke="#ffffff" stroke-width="1.2" />
-                        <polygon points="8,33 32,46 32,74 8,61" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
-                        <polygon points="32,46 56,33 56,61 32,74" fill="#0284c7" stroke="#ffffff" stroke-width="1.2" />
-                        <polygon points="88,20 112,33 88,46 64,33" fill="#fbcfe8" stroke="#ffffff" stroke-width="1.2" />
-                        <polygon points="64,33 88,46 88,74 64,61" fill="#f472b6" stroke="#ffffff" stroke-width="1.2" />
-                        <polygon points="88,46 112,33 112,61 88,74" fill="#db2777" stroke="#ffffff" stroke-width="1.2" />
-                        <polygon points="60,8 86,22 60,36 34,22" fill="#e0f2fe" stroke="#ffffff" stroke-width="1.5" />
-                        <polygon points="34,22 60,36 60,66 34,52" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.5" />
-                        <polygon points="60,36 86,22 86,52 60,66" fill="#ec4899" stroke="#ffffff" stroke-width="1.5" />
-                        <text x="60" y="48" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">SMI</text>
+                    <!-- Logo 3D isométrique officiel "3D" bleu ciel & rose clair -->
+                    <svg width="56" height="56" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo 3D S M I - MONITEURS">
+                        <defs>
+                            <linearGradient id="navCubeSkyTop" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#e0f2fe" />
+                                <stop offset="100%" stop-color="#7dd3fc" />
+                            </linearGradient>
+                            <linearGradient id="navCubeSkyLeft" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#7dd3fc" />
+                                <stop offset="100%" stop-color="#0284c7" />
+                            </linearGradient>
+                            <linearGradient id="navCubeSkyRight" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#38bdf8" />
+                                <stop offset="100%" stop-color="#0369a1" />
+                            </linearGradient>
+                            <linearGradient id="navCubePinkTop" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#fce7f3" />
+                                <stop offset="100%" stop-color="#f9a8d4" />
+                            </linearGradient>
+                            <linearGradient id="navCubePinkLeft" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#f9a8d4" />
+                                <stop offset="100%" stop-color="#ec4899" />
+                            </linearGradient>
+                            <linearGradient id="navCubePinkRight" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#f472b6" />
+                                <stop offset="100%" stop-color="#db2777" />
+                            </linearGradient>
+                        </defs>
+
+                        <ellipse cx="90" cy="146" rx="58" ry="10" fill="rgba(2, 132, 199, 0.14)" />
+
+                        <g transform="translate(68, 12)">
+                            <polygon points="22,2 42,13 22,24 2,13" fill="url(#navCubeSkyTop)" stroke="#ffffff" stroke-width="1" />
+                            <polygon points="2,13 22,24 22,46 2,35" fill="url(#navCubeSkyLeft)" stroke="#ffffff" stroke-width="1" />
+                            <polygon points="22,24 42,13 42,35 22,46" fill="url(#navCubeSkyRight)" stroke="#ffffff" stroke-width="1" />
+                        </g>
+
+                        <g transform="translate(24, 30)">
+                            <polygon points="24,14 46,26 24,38 2,26" fill="url(#navCubeSkyTop)" stroke="#ffffff" stroke-width="1" />
+                            <polygon points="2,26 24,38 24,64 2,52" fill="url(#navCubeSkyLeft)" stroke="#ffffff" stroke-width="1" />
+                            <polygon points="24,38 46,26 46,52 24,64" fill="url(#navCubeSkyRight)" stroke="#ffffff" stroke-width="1" />
+                            <polygon points="24,2 36,9 24,16 12,9" fill="#e0f2fe" stroke="#ffffff" stroke-width="0.9" />
+                            <polygon points="12,9 24,16 24,28 12,21" fill="#38bdf8" stroke="#ffffff" stroke-width="0.9" />
+                            <polygon points="24,16 36,9 36,21 24,28" fill="#0284c7" stroke="#ffffff" stroke-width="0.9" />
+                        </g>
+
+                        <g transform="translate(108, 30)">
+                            <polygon points="24,14 46,26 24,38 2,26" fill="url(#navCubePinkTop)" stroke="#ffffff" stroke-width="1" />
+                            <polygon points="2,26 24,38 24,64 2,52" fill="url(#navCubePinkLeft)" stroke="#ffffff" stroke-width="1" />
+                            <polygon points="24,38 46,26 46,52 24,64" fill="url(#navCubePinkRight)" stroke="#ffffff" stroke-width="1" />
+                            <polygon points="24,2 36,9 24,16 12,9" fill="#fdf2f8" stroke="#ffffff" stroke-width="0.9" />
+                            <polygon points="12,9 24,16 24,28 12,21" fill="#f9a8d4" stroke="#ffffff" stroke-width="0.9" />
+                            <polygon points="24,16 36,9 36,21 24,28" fill="#ec4899" stroke="#ffffff" stroke-width="0.9" />
+                        </g>
+
+                        <g transform="translate(22, 82)">
+                            <polygon points="22,2 42,13 22,24 2,13" fill="url(#navCubePinkTop)" stroke="#ffffff" stroke-width="1" />
+                            <polygon points="2,13 22,24 22,46 2,35" fill="#f472b6" stroke="#ffffff" stroke-width="1" />
+                            <polygon points="22,24 42,13 42,35 22,46" fill="#be185d" stroke="#ffffff" stroke-width="1" />
+                        </g>
+                        <g transform="translate(114, 82)">
+                            <polygon points="22,2 42,13 22,24 2,13" fill="url(#navCubePinkTop)" stroke="#ffffff" stroke-width="1" />
+                            <polygon points="2,13 22,24 22,46 2,35" fill="url(#navCubePinkLeft)" stroke="#ffffff" stroke-width="1" />
+                            <polygon points="22,24 42,13 42,35 22,46" fill="url(#navCubePinkRight)" stroke="#ffffff" stroke-width="1" />
+                        </g>
+
+                        <g transform="translate(64, 114)">
+                            <polygon points="26,2 50,14 26,26 2,14" fill="#e0f2fe" stroke="#ffffff" stroke-width="1" />
+                            <polygon points="2,14 26,26 26,34 2,22" fill="#0284c7" stroke="#ffffff" stroke-width="1" />
+                            <polygon points="26,26 50,14 50,22 26,34" fill="#db2777" stroke="#ffffff" stroke-width="1" />
+                        </g>
+
+                        <g transform="translate(46, 48)">
+                            <polygon points="44,2 84,24 44,46 4,24" fill="url(#navCubeSkyTop)" stroke="#ffffff" stroke-width="1.4" />
+                            <polygon points="44,11 68,24 44,37 20,24" fill="#0369a1" stroke="#bae6fd" stroke-width="1" />
+                            <polygon points="44,11 68,24 44,28" fill="#be185d" opacity="0.78" />
+
+                            <polygon points="4,24 44,46 44,92 4,70" fill="url(#navCubeSkyLeft)" stroke="#ffffff" stroke-width="1.4" />
+                            <g transform="translate(12, 34) skewY(27)">
+                                <text x="3" y="34" fill="#075985" font-family="Arial Black, system-ui, sans-serif" font-size="35" font-weight="900">3</text>
+                                <text x="0" y="32" fill="#e0f2fe" stroke="#ffffff" stroke-width="0.8" font-family="Arial Black, system-ui, sans-serif" font-size="35" font-weight="900">3</text>
+                            </g>
+
+                            <polygon points="44,46 84,24 84,70 44,92" fill="url(#navCubePinkTop)" stroke="#ffffff" stroke-width="1.4" />
+                            <g transform="translate(53, 55) skewY(-27)">
+                                <text x="-3" y="34" fill="#be185d" font-family="Arial Black, system-ui, sans-serif" font-size="35" font-weight="900">D</text>
+                                <text x="0" y="32" fill="#fce7f3" stroke="#ffffff" stroke-width="0.8" font-family="Arial Black, system-ui, sans-serif" font-size="35" font-weight="900">D</text>
+                            </g>
+                        </g>
+
+                        <text x="90" y="170" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="900" letter-spacing="0.6">
+                            <tspan fill="#0284c7">S M I - </tspan>
+                            <tspan fill="#db2777">MONITEURS</tspan>
+                        </text>
                     </svg>
 
                     <div>
@@ -1553,7 +1699,6 @@
                         phone: "",
                         password: "",
                         activated: false,
-                        roleTitle: "Associé S",
                         birthDate: makeSampleBirthdate(7, 32),
                         notes: "",
                         photoDataUrl: "",
@@ -1573,7 +1718,6 @@
                         phone: "",
                         password: "",
                         activated: false,
-                        roleTitle: "Associée M",
                         birthDate: makeSampleBirthdate(18, 30),
                         notes: "",
                         photoDataUrl: "",
@@ -1593,7 +1737,6 @@
                         phone: "",
                         password: "",
                         activated: false,
-                        roleTitle: "Associé I",
                         birthDate: makeSampleBirthdate(29, 34),
                         notes: "",
                         photoDataUrl: "",
@@ -1673,7 +1816,6 @@
                             phone: m.phone || "",
                             password: m.password || "",
                             activated: Boolean(m.activated),
-                            roleTitle: m.roleTitle || def.members[i].roleTitle,
                             birthDate: m.birthDate || "",
                             notes: m.notes || "",
                             photoDataUrl: m.photoDataUrl || "",
@@ -1990,7 +2132,6 @@
             const prenom = document.getElementById("act-prenom").value.trim();
             const birthDate = document.getElementById("act-birthdate").value.trim();
             const phone = normPhone(document.getElementById("act-phone").value);
-            const roleTitle = document.getElementById("act-role").value.trim();
             const notes = document.getElementById("act-notes").value.trim();
             const pwd = document.getElementById("act-pass").value; // Optionnel
             const pwdConfirm = document.getElementById("act-pass-confirm") ? document.getElementById("act-pass-confirm").value : "";
@@ -2040,7 +2181,6 @@
             freeSlot.firstName = prenom;
             freeSlot.birthDate = birthDate;
             freeSlot.phone = phone;
-            if (roleTitle) freeSlot.roleTitle = roleTitle;
             freeSlot.notes = notes;
             freeSlot.password = pwd;
             freeSlot.photoDataUrl = activationPhotoDataUrl || "";
@@ -2281,6 +2421,7 @@
                     .reduce((s, t) => s + (Number(t.amount) || 0), 0);
                 const isPaid = paid >= target;
                 const age = computeAge(m.birthDate);
+                const ident = getMemberIdentifier(m);
                 const spouseLabel = m.spouse && (m.spouse.firstName || m.spouse.lastName)
                     ? `${m.spouse.firstName || ""} ${m.spouse.lastName || ""}`.trim()
                     : "Non renseigné";
@@ -2294,8 +2435,7 @@
                                 <div>
                                     <div class="member-name">${escHTML(getMemberDisplayName(m, idx))}</div>
                                     <div class="member-meta">
-                                        ${escHTML(m.roleTitle || "Associé")}
-                                        ${ident ? ` • Identifiant : <strong>${escHTML(ident)}</strong>` : ""}
+                                        ${ident ? `Identifiant : <strong>${escHTML(ident)}</strong>` : "Profil non activé"}
                                         ${age !== null ? ` • ${age} ans` : ""}
                                     </div>
                                     <div class="member-meta">
@@ -2827,15 +2967,9 @@
                         </div>
                     </div>
 
-                    <div class="form-row-2">
-                        <div>
-                            <label class="field-label">Rôle / Titre</label>
-                            <input type="text" class="input-control" value="${escAttr(member.roleTitle)}" placeholder="Rôle" oninput="updateMemberProp('${escAttr(member.id)}', 'roleTitle', this.value)" />
-                        </div>
-                        <div>
-                            <label class="field-label">Notes / Informations complémentaires</label>
-                            <input type="text" class="input-control" value="${escAttr(member.notes)}" placeholder="Adresse, fonction, remarques..." oninput="updateMemberProp('${escAttr(member.id)}', 'notes', this.value)" />
-                        </div>
+                    <div>
+                        <label class="field-label">Notes / Informations complémentaires</label>
+                        <input type="text" class="input-control" value="${escAttr(member.notes)}" placeholder="Adresse, profession, remarques..." oninput="updateMemberProp('${escAttr(member.id)}', 'notes', this.value)" />
                     </div>
 
                     <!-- Sous-section dédiée : Sécurité & Mot de passe -->
