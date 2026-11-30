@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>S M I - MONITEURS — Caisse Solidaire &amp; Profils</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpolygon points='60,12 104,36 60,60 16,36' fill='%23bae6fd'/%3E%3Cpolygon points='16,36 60,60 60,108 16,84' fill='%2338bdf8'/%3E%3Cpolygon points='60,60 104,36 104,84 60,108' fill='%23f472b6'/%3E%3Ctext x='38' y='72' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='34' font-weight='900'%3E3%3C/text%3E%3Ctext x='82' y='72' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='34' font-weight='900'%3ED%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cpolygon points='90,58 130,80 90,102 50,80' fill='%23bae6fd'/%3E%3Cpolygon points='50,80 90,102 90,148 50,126' fill='%2338bdf8'/%3E%3Cpolygon points='90,102 130,80 130,126 90,148' fill='%23f472b6'/%3E%3Ctext x='70' y='118' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='28' font-weight='900'%3E3%3C/text%3E%3Ctext x='110' y='118' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-size='28' font-weight='900'%3ED%3C/text%3E%3C/svg%3E" />
     <style>
         /* =====================================================================
            PALETTE BLEU CIEL & ROSE CLAIR — THÈME CLAIR HAUT CONTRASTE
@@ -291,10 +291,11 @@
 
         .alert-msg {
             display: none;
-            padding: 10px 12px;
+            padding: 11px 13px;
             border-radius: var(--radius-sm);
             font-size: 0.84rem;
             font-weight: 700;
+            line-height: 1.45;
         }
 
         .alert-msg.show {
@@ -303,13 +304,13 @@
 
         .alert-msg.error {
             background: var(--pink-50);
-            border: 1.5px solid var(--pink-200);
+            border: 1.5px solid var(--pink-300);
             color: var(--pink-700);
         }
 
         .alert-msg.success {
             background: var(--sky-50);
-            border: 1.5px solid var(--sky-200);
+            border: 1.5px solid var(--sky-300);
             color: var(--sky-800);
         }
 
@@ -1039,7 +1040,7 @@
     <section id="auth-screen" class="auth-screen" aria-label="Authentification S M I - MONITEURS">
         <div class="auth-card">
             <div class="auth-brand">
-                <!-- Nouveau Logo 3D isométrique en bleu ciel & rose clair avec "3D" en relief -->
+                <!-- Logo 3D isométrique en bleu ciel & rose clair avec "3D" en relief -->
                 <svg width="86" height="86" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo 3D S M I - MONITEURS">
                     <defs>
                         <linearGradient id="authCubeSkyTop" x1="0" y1="0" x2="1" y2="1">
@@ -1083,7 +1084,6 @@
                         <polygon points="24,14 46,26 24,38 2,26" fill="url(#authCubeSkyTop)" stroke="#ffffff" stroke-width="1" />
                         <polygon points="2,26 24,38 24,64 2,52" fill="url(#authCubeSkyLeft)" stroke="#ffffff" stroke-width="1" />
                         <polygon points="24,38 46,26 46,52 24,64" fill="url(#authCubeSkyRight)" stroke="#ffffff" stroke-width="1" />
-                        <!-- Mini-cube supérieur -->
                         <polygon points="24,2 36,9 24,16 12,9" fill="#e0f2fe" stroke="#ffffff" stroke-width="0.9" />
                         <polygon points="12,9 24,16 24,28 12,21" fill="#38bdf8" stroke="#ffffff" stroke-width="0.9" />
                         <polygon points="24,16 36,9 36,21 24,28" fill="#0284c7" stroke="#ffffff" stroke-width="0.9" />
@@ -1094,13 +1094,12 @@
                         <polygon points="24,14 46,26 24,38 2,26" fill="url(#authCubePinkTop)" stroke="#ffffff" stroke-width="1" />
                         <polygon points="2,26 24,38 24,64 2,52" fill="url(#authCubePinkLeft)" stroke="#ffffff" stroke-width="1" />
                         <polygon points="24,38 46,26 46,52 24,64" fill="url(#authCubePinkRight)" stroke="#ffffff" stroke-width="1" />
-                        <!-- Mini-cube supérieur -->
                         <polygon points="24,2 36,9 24,16 12,9" fill="#fdf2f8" stroke="#ffffff" stroke-width="0.9" />
                         <polygon points="12,9 24,16 24,28 12,21" fill="#f9a8d4" stroke="#ffffff" stroke-width="0.9" />
                         <polygon points="24,16 36,9 36,21 24,28" fill="#ec4899" stroke="#ffffff" stroke-width="0.9" />
                     </g>
 
-                    <!-- Cube inférieur gauche (rose poudré) & inférieur droit (rose clair) -->
+                    <!-- Cubes inférieurs gauche et droit -->
                     <g transform="translate(22, 82)">
                         <polygon points="22,2 42,13 22,24 2,13" fill="url(#authCubePinkTop)" stroke="#ffffff" stroke-width="1" />
                         <polygon points="2,13 22,24 22,46 2,35" fill="#f472b6" stroke="#ffffff" stroke-width="1" />
@@ -1112,7 +1111,7 @@
                         <polygon points="22,24 42,13 42,35 22,46" fill="url(#authCubePinkRight)" stroke="#ffffff" stroke-width="1" />
                     </g>
 
-                    <!-- Socle central bi-colore sous le cube principal -->
+                    <!-- Socle central bi-colore -->
                     <g transform="translate(64, 114)">
                         <polygon points="26,2 50,14 26,26 2,14" fill="#e0f2fe" stroke="#ffffff" stroke-width="1" />
                         <polygon points="2,14 26,26 26,34 2,22" fill="#0284c7" stroke="#ffffff" stroke-width="1" />
@@ -1121,19 +1120,16 @@
 
                     <!-- CUBE CENTRAL PRINCIPAL PORTANT "3D" EN RELIEF -->
                     <g transform="translate(46, 48)">
-                        <!-- Face supérieure ajourée -->
                         <polygon points="44,2 84,24 44,46 4,24" fill="url(#authCubeSkyTop)" stroke="#ffffff" stroke-width="1.4" />
                         <polygon points="44,11 68,24 44,37 20,24" fill="#0369a1" stroke="#bae6fd" stroke-width="1" />
                         <polygon points="44,11 68,24 44,28" fill="#be185d" opacity="0.78" />
 
-                        <!-- Face gauche bleu ciel + chiffre "3" extrudé en 3D -->
                         <polygon points="4,24 44,46 44,92 4,70" fill="url(#authCubeSkyLeft)" stroke="#ffffff" stroke-width="1.4" />
                         <g transform="translate(12, 34) skewY(27)">
                             <text x="3" y="34" fill="#075985" font-family="Arial Black, system-ui, sans-serif" font-size="35" font-weight="900">3</text>
                             <text x="0" y="32" fill="#e0f2fe" stroke="#ffffff" stroke-width="0.8" font-family="Arial Black, system-ui, sans-serif" font-size="35" font-weight="900">3</text>
                         </g>
 
-                        <!-- Face droite rose clair + lettre "D" extrudée en 3D -->
                         <polygon points="44,46 84,24 84,70 44,92" fill="url(#authCubePinkTop)" stroke="#ffffff" stroke-width="1.4" />
                         <g transform="translate(53, 55) skewY(-27)">
                             <text x="-3" y="34" fill="#be185d" font-family="Arial Black, system-ui, sans-serif" font-size="35" font-weight="900">D</text>
@@ -1159,21 +1155,24 @@
                 <button type="button" id="tab-activate" class="mode-tab" onclick="switchAuthMode('activate')">Activer mon profil</button>
             </div>
 
-            <!-- Formulaire Connexion par Identifiant unique (+ mot de passe optionnel) -->
+            <!-- Formulaire Connexion par Identifiant unique (+ mot de passe conditionnel) -->
             <form id="associate-login-form" class="form-stack" onsubmit="handleAssociateLogin(event)">
                 <div>
                     <label class="field-label" for="login-identifier">Identifiant (Initiale du nom + Prénom en entier)</label>
-                    <input id="login-identifier" type="text" class="input-control" placeholder="Ex: AJuscal" autocomplete="username" required />
+                    <input id="login-identifier" type="text" class="input-control" placeholder="Ex: AJuscal" autocomplete="username" oninput="onLoginIdentifierInput()" required />
                     <div style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">
                         Exemple : pour le nom <strong>Ahouandjinou</strong> et le prénom <strong>Juscal</strong>, l'identifiant est <strong>AJuscal</strong>.
                     </div>
                 </div>
 
                 <div>
-                    <label class="field-label" for="login-pass">Mot de passe (optionnel / au choix)</label>
+                    <label id="login-pass-label" class="field-label" for="login-pass">Mot de passe (optionnel / obligatoire si défini sur le compte)</label>
                     <div class="password-box">
                         <input id="login-pass" type="password" class="input-control" placeholder="Laissez vide si aucun mot de passe n'est défini" autocomplete="current-password" />
                         <button type="button" class="btn-toggle-pass" onclick="togglePassField('login-pass', this)">Voir</button>
+                    </div>
+                    <div id="login-pass-hint" style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">
+                        Si vous avez défini un mot de passe lors de la création de votre compte, saisissez-le ici avant de vous connecter.
                     </div>
                 </div>
 
@@ -1211,7 +1210,7 @@
                     </div>
 
                     <div style="background:#ffffff; border:1.5px solid var(--sky-200); border-radius:var(--radius-sm); padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-                        <span style="font-size:0.78rem; font-weight:700; color:var(--sky-800);">Votre futur identifiant de connexion :</span>
+                        <span style="font-size:0.78rem; font-weight:700; color:var(--sky-800);">Votre identifiant de connexion :</span>
                         <strong id="act-id-preview" style="font-size:0.96rem; font-weight:900; color:var(--pink-700);">—</strong>
                     </div>
 
@@ -1229,7 +1228,7 @@
                     <div>
                         <label class="field-label" for="act-pass">Mot de passe (optionnel / au choix)</label>
                         <div class="password-box">
-                            <input id="act-pass" type="password" class="input-control" placeholder="Facultatif (laisser vide si souhaité)" autocomplete="new-password" oninput="onActivationPassInput()" />
+                            <input id="act-pass" type="password" class="input-control" placeholder="Facultatif (si défini, il sera obligatoire à la connexion)" autocomplete="new-password" oninput="onActivationPassInput()" />
                             <button type="button" class="btn-toggle-pass" onclick="togglePassField('act-pass', this)">Voir</button>
                         </div>
                     </div>
@@ -1269,8 +1268,8 @@
                             <input id="act-sp-birth" type="date" class="input-control" />
                         </div>
                         <div>
-                            <label class="field-label" for="act-sp-phone">Téléphone</label>
-                            <input id="act-sp-phone" type="tel" class="input-control" placeholder="Téléphone" />
+                            <label class="field-label" for="act-sp-phone">Téléphone / Notes</label>
+                            <input id="act-sp-phone" type="text" class="input-control" placeholder="Téléphone ou notes" />
                         </div>
                     </div>
                 </div>
@@ -1289,7 +1288,7 @@
                 <button type="submit" class="btn-primary">Créer maintenant mon compte</button>
             </form>
 
-            <div id="auth-alert" class="alert-msg" role="status"></div>
+            <div id="auth-alert" class="alert-msg" role="status" aria-live="polite"></div>
 
             <!-- Section séparée : Connexion Administrateur -->
             <div class="admin-panel">
@@ -1309,7 +1308,7 @@
                             <button type="button" class="btn-toggle-pass" onclick="togglePassField('admin-code-input', this)">Voir</button>
                         </div>
                     </div>
-                    <div id="admin-alert" class="alert-msg" role="status"></div>
+                    <div id="admin-alert" class="alert-msg" role="status" aria-live="polite"></div>
                     <div style="display:flex; justify-content:flex-end; gap:8px;">
                         <button type="button" class="btn-secondary" onclick="toggleAdminBox(false)">Fermer</button>
                         <button type="button" class="btn-primary" style="width:auto;" onclick="handleAdminLogin()">Valider l'accès Admin</button>
@@ -1613,7 +1612,7 @@
     </aside>
 
     <!-- =====================================================================
-         MODALE DE CONFIRMATION PERSONNALISÉE
+         MODALE DE CONFIRMATION PERSONNALISÉE (SANS alert() NI confirm())
          ===================================================================== -->
     <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true">
         <div class="modal-card">
@@ -1690,7 +1689,7 @@
                 selectedMonth: monthKey,
                 txFilter: "all",
                 adminCode: "ADMIN-SMI-2026",
-                session: null, // { role: "associé", memberId: "m1" } ou { role: "administrateur" }
+                session: null,
                 members: [
                     {
                         id: "m1",
@@ -1783,7 +1782,7 @@
         }
 
         let appState = createInitialState();
-        let authMode = "login"; // "login" ou "activate"
+        let authMode = "login";
         let activeDrawerTab = "m1";
         let confirmCallback = null;
         let activationPhotoDataUrl = "";
@@ -1855,9 +1854,118 @@
         }
 
         /* =====================================================================
+           HELPERS DE SESSION, FORMATAGE & SÉCURITÉ
+           ===================================================================== */
+        function hasValidSession() {
+            if (!appState.session) return false;
+            if (appState.session.role === "administrateur") return true;
+            if (appState.session.role === "associé" && appState.session.memberId) {
+                return appState.members.some(m => m.id === appState.session.memberId && m.activated);
+            }
+            return false;
+        }
+
+        function isAdminSession() {
+            return Boolean(appState.session && appState.session.role === "administrateur");
+        }
+
+        function getLoggedAssociate() {
+            if (!appState.session || appState.session.role !== "associé") return null;
+            return appState.members.find(m => m.id === appState.session.memberId && m.activated) || null;
+        }
+
+        function getMemberDisplayName(member, idx = 0) {
+            if (!member) return `Associé ${idx + 1}`;
+            const full = `${member.firstName || ""} ${member.lastName || ""}`.trim();
+            return full || `Associé ${idx + 1}`;
+        }
+
+        function normPhone(val) {
+            return String(val ?? "").replace(/\s+/g, " ").trim();
+        }
+
+        function formatFCFA(amount) {
+            const num = Math.round(Number(amount) || 0);
+            return `${num.toLocaleString("fr-FR")} FCFA`;
+        }
+
+        function formatMonthLabel(monthKey) {
+            if (!monthKey || !/^\d{4}-\d{2}$/.test(monthKey)) return monthKey || "";
+            const [y, m] = monthKey.split("-");
+            const date = new Date(Number(y), Number(m) - 1, 1);
+            const raw = date.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+            return raw ? raw[0].toUpperCase() + raw.slice(1) : monthKey;
+        }
+
+        function getRecentMonths(count = 6) {
+            const now = new Date();
+            const list = [];
+            for (let i = count - 1; i >= 0; i--) {
+                const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+                list.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`);
+            }
+            return list;
+        }
+
+        function computeAge(birthDateStr) {
+            if (!birthDateStr) return null;
+            const birth = new Date(`${birthDateStr}T00:00:00`);
+            if (Number.isNaN(birth.getTime())) return null;
+            const today = new Date();
+            let age = today.getFullYear() - birth.getFullYear();
+            const mDiff = today.getMonth() - birth.getMonth();
+            if (mDiff < 0 || (mDiff === 0 && today.getDate() < birth.getDate())) {
+                age--;
+            }
+            return age >= 0 ? age : null;
+        }
+
+        function getBirthdayCountdown(birthDateStr) {
+            if (!birthDateStr) return null;
+            const birth = new Date(`${birthDateStr}T00:00:00`);
+            if (Number.isNaN(birth.getTime())) return null;
+
+            const now = new Date();
+            const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            let nextBday = new Date(startOfToday.getFullYear(), birth.getMonth(), birth.getDate());
+            if (nextBday < startOfToday) {
+                nextBday = new Date(startOfToday.getFullYear() + 1, birth.getMonth(), birth.getDate());
+            }
+
+            const msPerDay = 86400000;
+            const days = Math.round((nextBday - startOfToday) / msPerDay);
+            const dateLabel = nextBday.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" });
+            return { days, dateLabel };
+        }
+
+        function renderAvatar(member, sizePx = 48) {
+            const fontSize = Math.max(13, Math.round(sizePx * 0.34));
+            if (member && member.photoDataUrl) {
+                return `<img src="${escAttr(member.photoDataUrl)}" alt="Photo de profil" class="avatar-circle" style="width:${sizePx}px; height:${sizePx}px;" />`;
+            }
+            const f = (member && member.firstName ? member.firstName.trim()[0] : "") || "";
+            const l = (member && member.lastName ? member.lastName.trim()[0] : "") || "";
+            const initials = (f + l).toUpperCase() || "SM";
+            return `<span class="avatar-circle" style="width:${sizePx}px; height:${sizePx}px; font-size:${fontSize}px;">${escHTML(initials)}</span>`;
+        }
+
+        function escHTML(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function escAttr(str) {
+            return escHTML(str);
+        }
+
+        /* =====================================================================
            AUTHENTIFICATION ASSOCIÉ (IDENTIFIANT UNIQUE) & ADMINISTRATEUR
            ===================================================================== */
-        function switchAuthMode(mode) {
+        function switchAuthMode(mode, preserveAlert = false) {
             authMode = mode === "activate" ? "activate" : "login";
             document.getElementById("tab-login").classList.toggle("active", authMode === "login");
             document.getElementById("tab-activate").classList.toggle("active", authMode === "activate");
@@ -1867,10 +1975,43 @@
             if (loginForm) loginForm.style.display = authMode === "login" ? "flex" : "none";
             if (activateForm) activateForm.style.display = authMode === "activate" ? "flex" : "none";
 
-            clearAlert("auth-alert");
-            if (authMode === "activate") {
+            if (!preserveAlert) {
+                clearAlert("auth-alert");
+            }
+            if (authMode === "login") {
+                onLoginIdentifierInput();
+            } else if (authMode === "activate") {
                 updateActivationPreview();
                 renderActivationChildren();
+            }
+        }
+
+        function onLoginIdentifierInput() {
+            const idInput = document.getElementById("login-identifier");
+            const passLabel = document.getElementById("login-pass-label");
+            const passHint = document.getElementById("login-pass-hint");
+            if (!idInput || !passLabel || !passHint) return;
+
+            const key = normalizeIdentifierKey(idInput.value);
+            if (!key) {
+                passLabel.textContent = "Mot de passe (optionnel / obligatoire si défini sur le compte)";
+                passHint.textContent = "Si vous avez défini un mot de passe lors de la création de votre compte, saisissez-le ici avant de vous connecter.";
+                return;
+            }
+
+            const found = appState.members.find(
+                m => m.activated && normalizeIdentifierKey(getMemberIdentifier(m)) === key
+            );
+
+            if (found && String(found.password ?? "") !== "") {
+                passLabel.textContent = "Mot de passe (obligatoire pour ce compte)";
+                passHint.textContent = "Un mot de passe est configuré sur ce profil : vous devez le saisir pour vous connecter.";
+            } else if (found) {
+                passLabel.textContent = "Mot de passe (aucun mot de passe défini sur ce compte)";
+                passHint.textContent = "Aucun mot de passe n'a été défini sur ce compte : vous pouvez vous connecter directement avec votre identifiant.";
+            } else {
+                passLabel.textContent = "Mot de passe (optionnel / obligatoire si défini sur le compte)";
+                passHint.textContent = "Si vous avez défini un mot de passe lors de la création de votre compte, saisissez-le ici avant de vous connecter.";
             }
         }
 
@@ -2084,7 +2225,7 @@
 
         /* =====================================================================
            CONNEXION UNIQUEMENT VIA L'IDENTIFIANT (INITIALE NOM + PRÉNOM EN ENTIER)
-           + MOT DE PASSE OPTIONNEL
+           + MOT DE PASSE OBLIGATOIRE SI DÉFINI SUR LE COMPTE
            ===================================================================== */
         function handleAssociateLogin(event) {
             event.preventDefault();
@@ -2095,7 +2236,7 @@
             const pwd = document.getElementById("login-pass").value;
 
             if (!enteredKey) {
-                showAlert("auth-alert", "Veuillez saisir votre identifiant (initiale du nom + prénom en entier, ex: AJuscal).", "error");
+                showAlert("auth-alert", "Échec de connexion : veuillez saisir votre identifiant (initiale du nom + prénom en entier, ex: AJuscal).", "error");
                 return;
             }
 
@@ -2104,15 +2245,22 @@
             );
 
             if (!matched) {
-                showAlert("auth-alert", "Identifiant introuvable ou profil non encore activé. Cliquez sur « Activer mon profil » pour créer votre compte.", "error");
+                showAlert("auth-alert", `Échec de connexion : l'identifiant « ${rawIdentifier} » n'existe pas ou n'est pas encore activé. Cliquez sur « Activer mon profil » pour créer votre compte.`, "error");
                 return;
             }
 
-            // Si un mot de passe a été défini sur ce profil, il est vérifié ; sinon la connexion est libre avec l'identifiant seul
             const storedPwd = String(matched.password ?? "");
-            if (storedPwd !== "" && pwd !== storedPwd) {
-                showAlert("auth-alert", "Mot de passe incorrect pour cet identifiant.", "error");
-                return;
+            if (storedPwd !== "") {
+                if (pwd === "") {
+                    showAlert("auth-alert", "Échec de connexion : un mot de passe a été défini sur ce compte. Veuillez saisir votre mot de passe avant de vous connecter.", "error");
+                    document.getElementById("login-pass").focus();
+                    return;
+                }
+                if (pwd !== storedPwd) {
+                    showAlert("auth-alert", "Échec de connexion : le mot de passe saisi est incorrect. Veuillez réessayer.", "error");
+                    document.getElementById("login-pass").focus();
+                    return;
+                }
             }
 
             appState.session = { role: "associé", memberId: matched.id };
@@ -2122,7 +2270,9 @@
         }
 
         /* =====================================================================
-           ACTIVATION DU PROFIL ASSOCIÉ (CRÉER MAINTENANT MON COMPTE)
+           ACTIVATION DU PROFIL ASSOCIÉ ("Créer maintenant mon compte")
+           - Notifie l'échec et l'erreur précise à corriger en cas d'erreur
+           - Notifie le succès, sauvegarde le profil et redirige vers "Se connecter"
            ===================================================================== */
         function handleAssociateActivate(event) {
             event.preventDefault();
@@ -2133,7 +2283,7 @@
             const birthDate = document.getElementById("act-birthdate").value.trim();
             const phone = normPhone(document.getElementById("act-phone").value);
             const notes = document.getElementById("act-notes").value.trim();
-            const pwd = document.getElementById("act-pass").value; // Optionnel
+            const pwd = document.getElementById("act-pass").value;
             const pwdConfirm = document.getElementById("act-pass-confirm") ? document.getElementById("act-pass-confirm").value : "";
 
             const spNom = document.getElementById("act-sp-nom").value.trim();
@@ -2141,39 +2291,77 @@
             const spBirth = document.getElementById("act-sp-birth").value.trim();
             const spPhone = normPhone(document.getElementById("act-sp-phone").value);
 
-            if (!nom || !prenom || !birthDate || !phone) {
-                showAlert("auth-alert", "Veuillez remplir tous les champs obligatoires : Nom, Prénom(s), Date de naissance et Numéro de téléphone.", "error");
+            const missingFields = [];
+            if (!nom) missingFields.push("Nom de famille");
+            if (!prenom) missingFields.push("Prénom(s)");
+            if (!birthDate) missingFields.push("Date de naissance");
+            if (!phone) missingFields.push("Numéro de téléphone");
+
+            if (missingFields.length > 0) {
+                showAlert(
+                    "auth-alert",
+                    `Échec de création du compte : veuillez renseigner le(s) champ(s) obligatoire(s) suivant(s) : ${missingFields.join(", ")}.`,
+                    "error"
+                );
                 return;
             }
 
-            if (pwd.length > 0 && pwd !== pwdConfirm) {
-                showAlert("auth-alert", "Les deux mots de passe saisis ne sont pas identiques. Veuillez vérifier votre confirmation.", "error");
-                const confirmWrap = document.getElementById("act-pass-confirm-wrap");
-                if (confirmWrap) confirmWrap.style.display = "block";
-                updateActivationPassMatch();
-                return;
+            if (pwd.length > 0) {
+                if (pwdConfirm.length === 0) {
+                    const confirmWrap = document.getElementById("act-pass-confirm-wrap");
+                    if (confirmWrap) confirmWrap.style.display = "block";
+                    updateActivationPassMatch();
+                    showAlert(
+                        "auth-alert",
+                        "Échec de création du compte : vous avez saisi un mot de passe, veuillez le ressaisir dans le champ « Confirmer le mot de passe ».",
+                        "error"
+                    );
+                    return;
+                }
+                if (pwd !== pwdConfirm) {
+                    const confirmWrap = document.getElementById("act-pass-confirm-wrap");
+                    if (confirmWrap) confirmWrap.style.display = "block";
+                    updateActivationPassMatch();
+                    showAlert(
+                        "auth-alert",
+                        "Échec de création du compte : le mot de passe et sa confirmation ne correspondent pas. Corrigez la saisie avant de valider.",
+                        "error"
+                    );
+                    return;
+                }
             }
 
             const generatedId = buildLoginIdentifier(nom, prenom);
             const generatedKey = normalizeIdentifierKey(generatedId);
             if (!generatedKey) {
-                showAlert("auth-alert", "Impossible de générer votre identifiant. Vérifiez votre nom et votre prénom.", "error");
+                showAlert(
+                    "auth-alert",
+                    "Échec de création du compte : l'identifiant généré est invalide. Vérifiez que le nom et le prénom contiennent des lettres.",
+                    "error"
+                );
                 return;
             }
 
-            // Vérifier si cet identifiant est déjà utilisé par un compte activé
             const alreadyTaken = appState.members.find(
                 m => m.activated && normalizeIdentifierKey(getMemberIdentifier(m)) === generatedKey
             );
 
             if (alreadyTaken) {
-                showAlert("auth-alert", `L'identifiant « ${generatedId} » est déjà activé. Utilisez l'onglet « Se connecter » avec cet identifiant.`, "error");
+                showAlert(
+                    "auth-alert",
+                    `Échec de création du compte : l'identifiant « ${generatedId} » est déjà utilisé par un compte actif. Vérifiez votre nom/prénom ou passez sur l'onglet « Se connecter » avec « ${generatedId} ».`,
+                    "error"
+                );
                 return;
             }
 
             const freeSlot = appState.members.find(m => !m.activated);
             if (!freeSlot) {
-                showAlert("auth-alert", "Les 3 emplacements associés sont déjà activés. Utilisez « Se connecter » avec votre identifiant.", "error");
+                showAlert(
+                    "auth-alert",
+                    "Échec de création du compte : les 3 profils associés de S M I - MONITEURS sont déjà activés. Utilisez « Se connecter » avec votre identifiant existant.",
+                    "error"
+                );
                 return;
             }
 
@@ -2203,7 +2391,9 @@
                 }));
             freeSlot.activated = true;
 
-            // Réinitialiser les brouillons d'inscription et ouvrir immédiatement l'espace personnel
+            saveState();
+
+            // Réinitialiser le formulaire d'inscription
             activationPhotoDataUrl = "";
             activationChildrenDraft = [];
             document.getElementById("associate-activate-form").reset();
@@ -2211,16 +2401,30 @@
             clearActivationPhoto();
             renderActivationChildren();
 
-            appState.session = { role: "associé", memberId: freeSlot.id };
-            saveState();
-            renderShell();
+            // Redirection automatique vers la page/onglet de connexion avec l'identifiant pré-rempli
+            switchAuthMode("login", true);
+            const loginIdInput = document.getElementById("login-identifier");
+            const loginPwdInput = document.getElementById("login-pass");
+            if (loginIdInput) loginIdInput.value = generatedId;
+            if (loginPwdInput) loginPwdInput.value = "";
+            onLoginIdentifierInput();
+
+            const pwdInfo = pwd.length > 0
+                ? "Un mot de passe a été défini : il sera obligatoire pour vous connecter."
+                : "Aucun mot de passe défini : vous pouvez vous connecter directement avec votre identifiant.";
+
+            showAlert(
+                "auth-alert",
+                `Succès : votre compte a été créé avec l'identifiant « ${generatedId} ». Vous avez été redirigé vers la connexion. ${pwdInfo}`,
+                "success"
+            );
         }
 
         function handleAdminLogin() {
             clearAlert("admin-alert");
             const code = document.getElementById("admin-code-input").value.trim();
             if (!code || code !== appState.adminCode) {
-                showAlert("admin-alert", "Code administrateur invalide.", "error");
+                showAlert("admin-alert", "Échec de connexion administrateur : le code saisi est incorrect.", "error");
                 return;
             }
             appState.session = { role: "administrateur" };
@@ -2237,6 +2441,7 @@
             const loginPwd = document.getElementById("login-pass");
             if (loginPwd) loginPwd.value = "";
             clearAlert("auth-alert");
+            switchAuthMode("login", false);
             renderShell();
         }
 
@@ -2530,26 +2735,6 @@
             document.getElementById("tx-desc").value = "";
             if (type === "out") document.getElementById("tx-amount").value = "";
             showAlert("tx-alert", "Opération enregistrée avec succès.", "success");
-            renderKPIs();
-            renderMembersCard();
-            renderTransactionsList();
-        }
-
-        function quickContribute(memberId, amount) {
-            if (!isAdminSession()) {
-                const self = getLoggedAssociate();
-                if (!self || self.id !== memberId) return;
-            }
-            appState.transactions.unshift({
-                id: `tx-quick-${Date.now()}`,
-                type: "in",
-                memberId,
-                amount: Number(amount) || Number(appState.monthlyTarget) || 10000,
-                month: appState.selectedMonth,
-                date: getTodayISO(),
-                description: "Cotisation mensuelle"
-            });
-            saveState();
             renderKPIs();
             renderMembersCard();
             renderMonthlySvgChart();
@@ -3131,7 +3316,7 @@
             showAlert(
                 `drawer-pwd-alert-${memberId}`,
                 p1.length > 0
-                    ? "Mot de passe mis à jour avec succès."
+                    ? "Mot de passe mis à jour avec succès : il sera désormais obligatoire à la connexion."
                     : "Mot de passe supprimé : connexion libre avec votre identifiant uniquement.",
                 "success"
             );
