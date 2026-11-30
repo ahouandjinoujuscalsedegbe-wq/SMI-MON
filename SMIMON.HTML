@@ -1,0 +1,2860 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>S M I - MONITEURS — Caisse Solidaire &amp; Profils</title>
+    <style>
+        /* =====================================================================
+           PALETTE BLEU CIEL & ROSE CLAIR — THÈME CLAIR HAUT CONTRASTE
+           ===================================================================== */
+        :root {
+            --sky-50: #f0f9ff;
+            --sky-100: #e0f2fe;
+            --sky-200: #bae6fd;
+            --sky-300: #7dd3fc;
+            --sky-400: #38bdf8;
+            --sky-500: #0ea5e9;
+            --sky-600: #0284c7;
+            --sky-700: #0369a1;
+            --sky-800: #075985;
+            --sky-900: #0c4a6e;
+
+            --pink-50: #fdf2f8;
+            --pink-100: #fce7f3;
+            --pink-200: #fbcfe8;
+            --pink-300: #f9a8d4;
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --pink-700: #be185d;
+
+            --bg-page: #f8fafc;
+            --surface: #ffffff;
+            --surface-soft: #f0f9ff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-light: #e2e8f0;
+
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --shadow-sm: 0 2px 8px rgba(2, 132, 199, 0.06);
+            --shadow-md: 0 10px 25px rgba(2, 132, 199, 0.09);
+            --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(155deg, var(--sky-50) 0%, var(--bg-page) 48%, var(--pink-50) 100%);
+            color: var(--text-main);
+            line-height: 1.45;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =====================================================================
+           ÉCRAN D'AUTHENTIFICATION (ASSOCIÉ OU ADMINISTRATEUR)
+           ===================================================================== */
+        .auth-screen {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 14px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 470px;
+            background: var(--surface);
+            border: 1.5px solid var(--sky-200);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .auth-card {
+                padding: 28px 26px;
+            }
+        }
+
+        .auth-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .auth-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--sky-800);
+        }
+
+        .auth-subtitle {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: var(--sky-50);
+            border: 1px solid var(--sky-200);
+            border-radius: var(--radius-md);
+            padding: 5px;
+        }
+
+        .mode-tab {
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 10px 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .mode-tab.active {
+            background: var(--surface);
+            color: var(--sky-800);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 520px) {
+            .form-row-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .input-control,
+        .select-control {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--sky-200);
+            background: var(--sky-50);
+            color: var(--text-main);
+            font-size: 0.92rem;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .input-control:focus,
+        .select-control:focus {
+            border-color: var(--sky-500);
+            background: var(--surface);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+        }
+
+        .password-box {
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+        }
+
+        .password-box .input-control {
+            flex: 1;
+        }
+
+        .btn-toggle-pass {
+            min-height: 44px;
+            padding: 0 12px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--pink-200);
+            background: var(--pink-50);
+            color: var(--pink-700);
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            border: none;
+            background: linear-gradient(135deg, var(--sky-500) 0%, var(--pink-500) 100%);
+            color: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.22);
+            transition: transform 0.15s ease, opacity 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.96;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.99);
+        }
+
+        .btn-secondary {
+            min-height: 40px;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--sky-200);
+            background: var(--sky-50);
+            color: var(--sky-800);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-pink-soft {
+            min-height: 40px;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--pink-200);
+            background: var(--pink-50);
+            color: var(--pink-700);
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .admin-panel {
+            border-top: 1.5px dashed var(--sky-200);
+            padding-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .admin-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .admin-form-box {
+            display: none;
+            background: var(--pink-50);
+            border: 1.5px solid var(--pink-200);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .admin-form-box.open {
+            display: flex;
+        }
+
+        .alert-msg {
+            display: none;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .alert-msg.show {
+            display: block;
+        }
+
+        .alert-msg.error {
+            background: var(--pink-50);
+            border: 1.5px solid var(--pink-200);
+            color: var(--pink-700);
+        }
+
+        .alert-msg.success {
+            background: var(--sky-50);
+            border: 1.5px solid var(--sky-200);
+            color: var(--sky-800);
+        }
+
+        /* =====================================================================
+           EN-TÊTE PRINCIPAL & BOUTON TROIS BARRES ("☰")
+           ===================================================================== */
+        .app-shell {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1.5px solid var(--sky-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .top-header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand-name {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--sky-800);
+            letter-spacing: -0.02em;
+        }
+
+        .brand-tagline {
+            font-size: 0.74rem;
+            color: var(--pink-700);
+            font-weight: 700;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            background: var(--sky-100);
+            border: 1px solid var(--sky-300);
+            color: var(--sky-800);
+            max-width: 210px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .role-badge.admin {
+            background: var(--pink-100);
+            border-color: var(--pink-300);
+            color: var(--pink-700);
+        }
+
+        .month-picker {
+            min-height: 38px;
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--sky-200);
+            background: var(--sky-50);
+            color: var(--sky-900);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-logout {
+            min-height: 38px;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--pink-200);
+            background: var(--pink-50);
+            color: var(--pink-700);
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .hamburger-btn {
+            min-height: 40px;
+            padding: 8px 13px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--sky-300);
+            background: linear-gradient(135deg, var(--sky-100) 0%, var(--pink-100) 100%);
+            color: var(--sky-900);
+            font-size: 0.82rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .three-bars {
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 16px;
+            height: 12px;
+        }
+
+        .three-bars span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--sky-800);
+        }
+
+        /* =====================================================================
+           CONTENU PRINCIPAL & CARTES DE SYNTHÈSE
+           ===================================================================== */
+        .main-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 16px 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .scope-banner {
+            background: var(--surface);
+            border: 1.5px solid var(--sky-200);
+            border-left: 5px solid var(--sky-500);
+            border-radius: var(--radius-md);
+            padding: 12px 15px;
+            font-size: 0.84rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .scope-banner.admin-scope {
+            border-left-color: var(--pink-500);
+            background: var(--pink-50);
+            border-color: var(--pink-200);
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        @media (min-width: 560px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 980px) {
+            .kpi-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1.5px solid var(--sky-100);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .kpi-card.accent-pink {
+            border-color: var(--pink-200);
+            background: linear-gradient(180deg, #ffffff 0%, var(--pink-50) 100%);
+        }
+
+        .kpi-card.accent-sky {
+            border-color: var(--sky-200);
+            background: linear-gradient(180deg, #ffffff 0%, var(--sky-50) 100%);
+        }
+
+        .kpi-label {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .kpi-value {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--sky-900);
+            letter-spacing: -0.02em;
+        }
+
+        .kpi-card.accent-pink .kpi-value {
+            color: var(--pink-700);
+        }
+
+        .kpi-sub {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 900px) {
+            .two-col {
+                grid-template-columns: 1.05fr 1fr;
+            }
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1.5px solid var(--sky-100);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .card-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--sky-900);
+        }
+
+        .card-sub {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .pill-tag {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            background: var(--sky-100);
+            color: var(--sky-800);
+        }
+
+        .pill-tag.pink {
+            background: var(--pink-100);
+            color: var(--pink-700);
+        }
+
+        /* =====================================================================
+           CARTES PROFILS ASSOCIÉS & RAPPEL ANNIVERSAIRES
+           ===================================================================== */
+        .member-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .member-box {
+            border: 1.5px solid var(--sky-200);
+            background: var(--sky-50);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .member-box.paid {
+            border-color: var(--pink-300);
+            background: var(--pink-50);
+        }
+
+        .member-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .member-identity {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .avatar-circle {
+            border-radius: 999px;
+            object-fit: cover;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--sky-500) 0%, var(--pink-500) 100%);
+            border: 2px solid #ffffff;
+            box-shadow: 0 3px 8px rgba(2, 132, 199, 0.22);
+            flex-shrink: 0;
+        }
+
+        .member-name {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .member-meta {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .member-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding-top: 8px;
+            border-top: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .bday-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .bday-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .bday-item {
+            background: var(--surface);
+            border: 1.5px solid var(--sky-200);
+            border-radius: var(--radius-md);
+            padding: 11px 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .bday-item.today {
+            background: var(--pink-50);
+            border-color: var(--pink-400);
+        }
+
+        .bday-badge {
+            padding: 4px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            background: var(--sky-100);
+            color: var(--sky-800);
+            white-space: nowrap;
+        }
+
+        .bday-item.today .bday-badge {
+            background: var(--pink-500);
+            color: #ffffff;
+        }
+
+        /* =====================================================================
+           GRAPHIQUE SVG NATIF MENSUEL (COTISATIONS VS AIDES)
+           ===================================================================== */
+        .chart-frame {
+            width: 100%;
+            background: var(--sky-50);
+            border: 1.5px solid var(--sky-200);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            overflow-x: auto;
+        }
+
+        .chart-legend {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .legend-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            margin-right: 6px;
+        }
+
+        /* =====================================================================
+           HISTORIQUE DES OPÉRATIONS
+           ===================================================================== */
+        .filter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btns {
+            display: inline-flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--sky-200);
+            background: var(--sky-50);
+            color: var(--sky-800);
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: var(--sky-600);
+            border-color: var(--sky-600);
+            color: #ffffff;
+        }
+
+        .tx-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .tx-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            background: var(--bg-page);
+            flex-wrap: wrap;
+        }
+
+        .tx-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .tx-sign {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .tx-sign.in {
+            background: var(--sky-100);
+            color: var(--sky-700);
+        }
+
+        .tx-sign.out {
+            background: var(--pink-100);
+            color: var(--pink-700);
+        }
+
+        .tx-amount {
+            font-size: 0.92rem;
+            font-weight: 900;
+        }
+
+        .tx-amount.in {
+            color: var(--sky-700);
+        }
+
+        .tx-amount.out {
+            color: var(--pink-700);
+        }
+
+        .btn-del-tx {
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--pink-200);
+            background: var(--surface);
+            color: var(--pink-700);
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* =====================================================================
+           TIROIR LATÉRAL DROIT ("PARAMÈTRES")
+           ===================================================================== */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(15, 23, 42, 0.42);
+            display: none;
+        }
+
+        .drawer-backdrop.open {
+            display: block;
+        }
+
+        .settings-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 70;
+            width: 100%;
+            max-width: 540px;
+            background: var(--surface);
+            border-left: 2px solid var(--sky-200);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.26s ease;
+        }
+
+        .settings-drawer.open {
+            transform: translateX(0);
+        }
+
+        .drawer-head {
+            padding: 16px 18px;
+            background: linear-gradient(135deg, var(--sky-100) 0%, var(--pink-100) 100%);
+            border-bottom: 1.5px solid var(--sky-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .drawer-tabs {
+            display: flex;
+            gap: 6px;
+            padding: 10px 16px;
+            background: var(--sky-50);
+            border-bottom: 1px solid var(--sky-200);
+            overflow-x: auto;
+        }
+
+        .drawer-tab {
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--sky-200);
+            background: var(--surface);
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .drawer-tab.active {
+            background: linear-gradient(135deg, var(--sky-500) 0%, var(--pink-500) 100%);
+            border-color: transparent;
+            color: #ffffff;
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .drawer-section {
+            background: var(--sky-50);
+            border: 1.5px solid var(--sky-200);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .drawer-section.pink {
+            background: var(--pink-50);
+            border-color: var(--pink-200);
+        }
+
+        .drawer-sec-title {
+            font-size: 0.82rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--sky-800);
+        }
+
+        .drawer-section.pink .drawer-sec-title {
+            color: var(--pink-700);
+        }
+
+        .photo-bar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .child-box {
+            background: var(--surface);
+            border: 1.5px solid var(--sky-200);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .drawer-foot {
+            padding: 14px 18px;
+            border-top: 1.5px solid var(--sky-200);
+            background: var(--surface);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* =====================================================================
+           MODALE DE CONFIRMATION (SANS alert() NI confirm())
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            background: rgba(15, 23, 42, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--surface);
+            border: 1.5px solid var(--sky-200);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+    <!-- =====================================================================
+         ÉCRAN D'AUTHENTIFICATION (PROFIL ASSOCIÉ OU ADMINISTRATEUR)
+         ===================================================================== -->
+    <section id="auth-screen" class="auth-screen" aria-label="Authentification S M I - MONITEURS">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <!-- Logo 3D isométrique inline en bleu ciel & rose clair affichant SMI -->
+                <svg width="54" height="54" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo 3D S M I - MONITEURS">
+                    <defs>
+                        <linearGradient id="authSkyTop" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#bae6fd" />
+                            <stop offset="100%" stop-color="#38bdf8" />
+                        </linearGradient>
+                        <linearGradient id="authSkySide" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#38bdf8" />
+                            <stop offset="100%" stop-color="#0284c7" />
+                        </linearGradient>
+                        <linearGradient id="authPinkTop" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fbcfe8" />
+                            <stop offset="100%" stop-color="#f472b6" />
+                        </linearGradient>
+                        <linearGradient id="authPinkSide" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#f472b6" />
+                            <stop offset="100%" stop-color="#db2777" />
+                        </linearGradient>
+                    </defs>
+                    <ellipse cx="60" cy="106" rx="40" ry="7" fill="rgba(2,132,199,0.16)" />
+                    <g transform="translate(8, 34)">
+                        <polygon points="24,2 44,13 24,24 4,13" fill="url(#authSkyTop)" stroke="#ffffff" stroke-width="1.2" />
+                        <polygon points="4,13 24,24 24,48 4,37" fill="url(#authSkySide)" stroke="#ffffff" stroke-width="1.2" />
+                        <polygon points="24,24 44,13 44,37 24,48" fill="#0369a1" stroke="#ffffff" stroke-width="1.2" />
+                        <text x="14" y="37" fill="#ffffff" font-size="13" font-weight="900" transform="skewY(26)">S</text>
+                    </g>
+                    <g transform="translate(68, 34)">
+                        <polygon points="24,2 44,13 24,24 4,13" fill="url(#authPinkTop)" stroke="#ffffff" stroke-width="1.2" />
+                        <polygon points="4,13 24,24 24,48 4,37" fill="url(#authPinkSide)" stroke="#ffffff" stroke-width="1.2" />
+                        <polygon points="24,24 44,13 44,37 24,48" fill="#be185d" stroke="#ffffff" stroke-width="1.2" />
+                        <text x="31" y="25" fill="#ffffff" font-size="13" font-weight="900" transform="skewY(-26)">I</text>
+                    </g>
+                    <g transform="translate(36, 12)">
+                        <polygon points="24,2 45,14 24,26 3,14" fill="#e0f2fe" stroke="#ffffff" stroke-width="1.5" />
+                        <polygon points="3,14 24,26 24,52 3,40" fill="url(#authSkySide)" stroke="#ffffff" stroke-width="1.5" />
+                        <polygon points="24,26 45,14 45,40 24,52" fill="url(#authPinkSide)" stroke="#ffffff" stroke-width="1.5" />
+                        <text x="11" y="39" fill="#ffffff" font-size="14" font-weight="900" transform="skewY(27)">M</text>
+                    </g>
+                </svg>
+
+                <div>
+                    <div class="auth-title">S M I - MONITEURS</div>
+                    <div class="auth-subtitle">Connexion individuelle par profil associé</div>
+                </div>
+            </div>
+
+            <div class="mode-tabs" role="tablist">
+                <button type="button" id="tab-login" class="mode-tab active" onclick="switchAuthMode('login')">Se connecter</button>
+                <button type="button" id="tab-activate" class="mode-tab" onclick="switchAuthMode('activate')">Activer mon profil</button>
+            </div>
+
+            <!-- Formulaire Connexion par Identifiant unique (+ mot de passe optionnel) -->
+            <form id="associate-login-form" class="form-stack" onsubmit="handleAssociateLogin(event)">
+                <div>
+                    <label class="field-label" for="login-identifier">Identifiant (Initiale du nom + Prénom en entier)</label>
+                    <input id="login-identifier" type="text" class="input-control" placeholder="Ex: AJuscal" autocomplete="username" required />
+                    <div style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">
+                        Exemple : pour le nom <strong>Ahouandjinou</strong> et le prénom <strong>Juscal</strong>, l'identifiant est <strong>AJuscal</strong>.
+                    </div>
+                </div>
+
+                <div>
+                    <label class="field-label" for="login-pass">Mot de passe (optionnel / au choix)</label>
+                    <div class="password-box">
+                        <input id="login-pass" type="password" class="input-control" placeholder="Laissez vide si aucun mot de passe n'est défini" autocomplete="current-password" />
+                        <button type="button" class="btn-toggle-pass" onclick="togglePassField('login-pass', this)">Voir</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Se connecter</button>
+            </form>
+
+            <!-- Formulaire Activation du profil associé (Nom, Prénom -> Identifiant auto, Mot de passe au choix) -->
+            <form id="associate-activate-form" class="form-stack" style="display:none;" onsubmit="handleAssociateActivate(event)">
+                <div class="form-row-2">
+                    <div>
+                        <label class="field-label" for="act-nom">Nom de famille</label>
+                        <input id="act-nom" type="text" class="input-control" placeholder="Ex: Ahouandjinou" autocomplete="family-name" oninput="updateActivationPreview()" required />
+                    </div>
+                    <div>
+                        <label class="field-label" for="act-prenom">Premier prénom</label>
+                        <input id="act-prenom" type="text" class="input-control" placeholder="Ex: Juscal" autocomplete="given-name" oninput="updateActivationPreview()" required />
+                    </div>
+                </div>
+
+                <div style="background:var(--sky-50); border:1.5px solid var(--sky-200); border-radius:var(--radius-sm); padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                    <span style="font-size:0.78rem; font-weight:700; color:var(--sky-800);">Votre identifiant de connexion :</span>
+                    <strong id="act-id-preview" style="font-size:0.95rem; font-weight:900; color:var(--pink-700);">—</strong>
+                </div>
+
+                <div>
+                    <label class="field-label" for="act-pass">Mot de passe (optionnel / au choix)</label>
+                    <div class="password-box">
+                        <input id="act-pass" type="password" class="input-control" placeholder="Facultatif : vous pouvez laisser vide" autocomplete="new-password" />
+                        <button type="button" class="btn-toggle-pass" onclick="togglePassField('act-pass', this)">Voir</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Activer mon profil</button>
+            </form>
+
+            <div id="auth-alert" class="alert-msg" role="status"></div>
+
+            <!-- Section séparée : Connexion Administrateur -->
+            <div class="admin-panel">
+                <div class="admin-header-row">
+                    <div>
+                        <div style="font-size:0.82rem; font-weight:800; color:var(--sky-800);">Connexion Administrateur</div>
+                        <div style="font-size:0.74rem; color:var(--text-muted);">Accès global aux 3 associés, familles, anniversaires et caisse</div>
+                    </div>
+                    <button type="button" class="btn-pink-soft" onclick="toggleAdminBox()">Connexion Admin</button>
+                </div>
+
+                <div id="admin-form-box" class="admin-form-box">
+                    <div>
+                        <label class="field-label" for="admin-code-input">Code / Mot de passe Administrateur</label>
+                        <div class="password-box">
+                            <input id="admin-code-input" type="password" class="input-control" placeholder="Saisir le mot de passe administrateur" />
+                            <button type="button" class="btn-toggle-pass" onclick="togglePassField('admin-code-input', this)">Voir</button>
+                        </div>
+                    </div>
+                    <div id="admin-alert" class="alert-msg" role="status"></div>
+                    <div style="display:flex; justify-content:flex-end; gap:8px;">
+                        <button type="button" class="btn-secondary" onclick="toggleAdminBox(false)">Fermer</button>
+                        <button type="button" class="btn-primary" style="width:auto;" onclick="handleAdminLogin()">Valider l'accès Admin</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         APPLICATION PRINCIPALE (APRÈS CONNEXION)
+         ===================================================================== -->
+    <div id="app-shell" class="app-shell">
+        <header class="top-header">
+            <div class="top-header-inner">
+                <div class="brand-left">
+                    <svg width="44" height="44" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo 3D S M I - MONITEURS">
+                        <polygon points="32,20 56,33 32,46 8,33" fill="#bae6fd" stroke="#ffffff" stroke-width="1.2" />
+                        <polygon points="8,33 32,46 32,74 8,61" fill="#38bdf8" stroke="#ffffff" stroke-width="1.2" />
+                        <polygon points="32,46 56,33 56,61 32,74" fill="#0284c7" stroke="#ffffff" stroke-width="1.2" />
+                        <polygon points="88,20 112,33 88,46 64,33" fill="#fbcfe8" stroke="#ffffff" stroke-width="1.2" />
+                        <polygon points="64,33 88,46 88,74 64,61" fill="#f472b6" stroke="#ffffff" stroke-width="1.2" />
+                        <polygon points="88,46 112,33 112,61 88,74" fill="#db2777" stroke="#ffffff" stroke-width="1.2" />
+                        <polygon points="60,8 86,22 60,36 34,22" fill="#e0f2fe" stroke="#ffffff" stroke-width="1.5" />
+                        <polygon points="34,22 60,36 60,66 34,52" fill="#0ea5e9" stroke="#ffffff" stroke-width="1.5" />
+                        <polygon points="60,36 86,22 86,52 60,66" fill="#ec4899" stroke="#ffffff" stroke-width="1.5" />
+                        <text x="60" y="48" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">SMI</text>
+                    </svg>
+
+                    <div>
+                        <div class="brand-name">S M I - MONITEURS</div>
+                        <div class="brand-tagline">Caisse Solidaire &amp; Entraide • FCFA</div>
+                    </div>
+                </div>
+
+                <div class="header-controls">
+                    <span id="session-badge" class="role-badge">Session</span>
+
+                    <select id="global-month-select" class="month-picker" aria-label="Sélectionner le mois" onchange="onGlobalMonthChange(this.value)"></select>
+
+                    <button type="button" class="btn-logout" onclick="logoutCurrentSession()">Déconnexion</button>
+
+                    <button type="button" id="btn-hamburger" class="hamburger-btn" aria-label="Ouvrir le menu Paramètres" onclick="openDrawer()">
+                        <span class="three-bars" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                        <span>Paramètres</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-wrap">
+            <div id="scope-banner" class="scope-banner"></div>
+
+            <!-- 4 Cartes de synthèse en FCFA -->
+            <section class="kpi-grid" aria-label="Résumé financier">
+                <article class="kpi-card accent-sky">
+                    <div class="kpi-label">Solde disponible</div>
+                    <div id="kpi-balance" class="kpi-value">0 FCFA</div>
+                    <div id="kpi-balance-sub" class="kpi-sub">Caisse solidaire</div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-label">Total cotisations</div>
+                    <div id="kpi-total-in" class="kpi-value">0 FCFA</div>
+                    <div id="kpi-month-in" class="kpi-sub">Mois sélectionné : 0 FCFA</div>
+                </article>
+
+                <article class="kpi-card accent-pink">
+                    <div class="kpi-label">Total aides / dépenses</div>
+                    <div id="kpi-total-out" class="kpi-value">0 FCFA</div>
+                    <div id="kpi-month-out" class="kpi-sub">Mois sélectionné : 0 FCFA</div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-label">Participation du mois</div>
+                    <div id="kpi-rate" class="kpi-value">0%</div>
+                    <div id="kpi-rate-sub" class="kpi-sub">Objectif mensuel</div>
+                </article>
+            </section>
+
+            <!-- Profils autorisés & Formulaire d'écriture (Cotisation / Aide solidaire) -->
+            <section class="two-col">
+                <article class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2 id="members-card-title" class="card-title">Profils Associés</h2>
+                            <p id="members-card-sub" class="card-sub">Cotisation mensuelle et informations de profil</p>
+                        </div>
+                        <span id="active-month-pill" class="pill-tag">Mois</span>
+                    </div>
+                    <div id="members-container" class="member-cards"></div>
+                </article>
+
+                <article class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2 class="card-title">Enregistrer une Opération</h2>
+                            <p class="card-sub">Cotisation mensuelle ou aide solidaire / dépense (FCFA)</p>
+                        </div>
+                        <span class="pill-tag pink">FCFA</span>
+                    </div>
+
+                    <form id="tx-form" class="form-stack" onsubmit="handleAddTransaction(event)">
+                        <div class="form-row-2">
+                            <div>
+                                <label class="field-label" for="tx-type">Type d'opération</label>
+                                <select id="tx-type" class="select-control" onchange="syncTxFormDefaults()">
+                                    <option value="in">Cotisation mensuelle (+)</option>
+                                    <option value="out">Aide solidaire / Dépense (-)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label id="tx-member-label" class="field-label" for="tx-member">Associé</label>
+                                <select id="tx-member" class="select-control"></select>
+                            </div>
+                        </div>
+
+                        <div class="form-row-2">
+                            <div>
+                                <label class="field-label" for="tx-amount">Montant (FCFA)</label>
+                                <input id="tx-amount" type="number" min="100" step="100" class="input-control" placeholder="Ex: 10000" required />
+                            </div>
+                            <div>
+                                <label class="field-label" for="tx-date">Date</label>
+                                <input id="tx-date" type="date" class="input-control" required />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="field-label" for="tx-desc">Description / Motif</label>
+                            <input id="tx-desc" type="text" class="input-control" placeholder="Ex: Cotisation mensuelle ou soutien santé..." />
+                        </div>
+
+                        <div id="tx-alert" class="alert-msg" role="status"></div>
+
+                        <button type="submit" class="btn-primary">Enregistrer l'opération</button>
+                    </form>
+                </article>
+            </section>
+
+            <!-- Rappel automatique des anniversaires -->
+            <section class="card" aria-label="Rappel des anniversaires">
+                <div class="card-head">
+                    <div>
+                        <h2 class="card-title">🎂 Rappel des Anniversaires (60 prochains jours)</h2>
+                        <p id="bday-sub" class="card-sub">Calcul automatique de l'âge et des échéances</p>
+                    </div>
+                    <span id="bday-count" class="pill-tag pink">0</span>
+                </div>
+                <div id="bday-container" class="bday-list"></div>
+            </section>
+
+            <!-- Graphique SVG natif : Cotisations vs Aides solidaires -->
+            <section class="card" aria-label="Évolution mensuelle en FCFA">
+                <div class="card-head">
+                    <div>
+                        <h2 class="card-title">Évolution Mensuelle (FCFA)</h2>
+                        <p class="card-sub">Comparaison des cotisations encaissées et des aides / dépenses</p>
+                    </div>
+                    <span class="pill-tag">6 derniers mois</span>
+                </div>
+                <div class="chart-frame">
+                    <div class="chart-legend">
+                        <span><span class="legend-dot" style="background:#0284c7;"></span>Cotisations (FCFA)</span>
+                        <span><span class="legend-dot" style="background:#ec4899;"></span>Aides / Dépenses (FCFA)</span>
+                    </div>
+                    <div id="svg-chart-container"></div>
+                </div>
+            </section>
+
+            <!-- Historique & Export CSV -->
+            <section class="card" aria-label="Historique des opérations">
+                <div class="filter-row">
+                    <div>
+                        <h2 class="card-title">Historique des Opérations</h2>
+                        <p class="card-sub">Suivi des cotisations et aides solidaires</p>
+                    </div>
+
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <div class="filter-btns">
+                            <button type="button" class="filter-btn active" data-filter="all" onclick="setFilter('all')">Tout</button>
+                            <button type="button" class="filter-btn" data-filter="in" onclick="setFilter('in')">Cotisations</button>
+                            <button type="button" class="filter-btn" data-filter="out" onclick="setFilter('out')">Aides / Dépenses</button>
+                        </div>
+                        <button type="button" class="btn-secondary" onclick="exportTransactionsCSV()">Exporter CSV</button>
+                    </div>
+                </div>
+
+                <div id="tx-list" class="tx-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- =====================================================================
+         TIROIR LATÉRAL DROIT : PARAMÈTRES (PROFIL, CONJOINT(E), ENFANTS)
+         ===================================================================== -->
+    <div id="drawer-backdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+    <aside id="settings-drawer" class="settings-drawer" aria-label="Paramètres" aria-hidden="true">
+        <div class="drawer-head">
+            <div>
+                <div style="font-size:1.02rem; font-weight:900; color:var(--sky-900);">Paramètres</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">Profil, conjoint(e), enfants &amp; réglages</div>
+            </div>
+            <button type="button" class="btn-secondary" onclick="closeDrawer()">Fermer ✕</button>
+        </div>
+
+        <div id="drawer-tabs" class="drawer-tabs"></div>
+
+        <div id="drawer-body" class="drawer-body"></div>
+
+        <div class="drawer-foot">
+            <button type="button" class="btn-primary" style="width:auto;" onclick="saveAndCloseDrawer()">Enregistrer et fermer</button>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         MODALE DE CONFIRMATION PERSONNALISÉE
+         ===================================================================== -->
+    <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+        <div class="modal-card">
+            <div id="confirm-title" style="font-size:1rem; font-weight:900; color:var(--sky-900);">Confirmation</div>
+            <p id="confirm-text" style="font-size:0.86rem; color:var(--text-muted);"></p>
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" onclick="closeConfirmModal()">Annuler</button>
+                <button type="button" id="confirm-yes-btn" class="btn-pink-soft">Confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           ÉTAT GLOBAL, PERSISTANCE SÉCURISÉE & ISOLATION DES RÔLES
+           ===================================================================== */
+        const STORAGE_KEY = "smi_moniteurs_complete_v1";
+
+        function getCurrentMonthKey() {
+            const now = new Date();
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+        }
+
+        function getTodayISO() {
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        function makeSampleBirthdate(daysAhead, ageYears) {
+            const base = new Date();
+            const target = new Date(base.getFullYear() - ageYears, base.getMonth(), base.getDate() + daysAhead);
+            const y = target.getFullYear();
+            const m = String(target.getMonth() + 1).padStart(2, "0");
+            const d = String(target.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        /* =====================================================================
+           FORMATION & NORMALISATION DE L'IDENTIFIANT :
+           Initiale de la lettre du nom de famille + premier prénom au complet
+           Exemple : Nom = "Ahouandjinou", Prénom = "Juscal" -> "AJuscal"
+           ===================================================================== */
+        function buildLoginIdentifier(lastName, firstName) {
+            const cleanLast = String(lastName ?? "").trim();
+            const rawFirst = String(firstName ?? "").trim();
+            const firstGivenName = rawFirst ? rawFirst.split(/\s+/)[0] : "";
+
+            const initialChar = cleanLast ? cleanLast[0].toUpperCase() : "";
+            const formattedFirst = firstGivenName
+                ? firstGivenName[0].toUpperCase() + firstGivenName.slice(1)
+                : "";
+
+            return `${initialChar}${formattedFirst}`;
+        }
+
+        function normalizeIdentifierKey(identifier) {
+            return String(identifier ?? "")
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/\s+/g, "")
+                .trim()
+                .toLowerCase();
+        }
+
+        function getMemberIdentifier(member) {
+            if (!member) return "";
+            return buildLoginIdentifier(member.lastName, member.firstName);
+        }
+
+        function createInitialState() {
+            const monthKey = getCurrentMonthKey();
+            const today = getTodayISO();
+            return {
+                monthlyTarget: 10000,
+                selectedMonth: monthKey,
+                txFilter: "all",
+                adminCode: "ADMIN-SMI-2026",
+                session: null, // { role: "associé", memberId: "m1" } ou { role: "administrateur" }
+                members: [
+                    {
+                        id: "m1",
+                        lastName: "",
+                        firstName: "",
+                        phone: "",
+                        password: "",
+                        activated: false,
+                        roleTitle: "Associé S",
+                        birthDate: makeSampleBirthdate(7, 32),
+                        notes: "",
+                        photoDataUrl: "",
+                        spouse: {
+                            lastName: "",
+                            firstName: "",
+                            phone: "",
+                            birthDate: "",
+                            notes: ""
+                        },
+                        children: []
+                    },
+                    {
+                        id: "m2",
+                        lastName: "",
+                        firstName: "",
+                        phone: "",
+                        password: "",
+                        activated: false,
+                        roleTitle: "Associée M",
+                        birthDate: makeSampleBirthdate(18, 30),
+                        notes: "",
+                        photoDataUrl: "",
+                        spouse: {
+                            lastName: "",
+                            firstName: "",
+                            phone: "",
+                            birthDate: "",
+                            notes: ""
+                        },
+                        children: []
+                    },
+                    {
+                        id: "m3",
+                        lastName: "",
+                        firstName: "",
+                        phone: "",
+                        password: "",
+                        activated: false,
+                        roleTitle: "Associé I",
+                        birthDate: makeSampleBirthdate(29, 34),
+                        notes: "",
+                        photoDataUrl: "",
+                        spouse: {
+                            lastName: "",
+                            firstName: "",
+                            phone: "",
+                            birthDate: "",
+                            notes: ""
+                        },
+                        children: []
+                    }
+                ],
+                transactions: [
+                    {
+                        id: "tx-1",
+                        type: "in",
+                        memberId: "m1",
+                        amount: 10000,
+                        month: monthKey,
+                        date: today,
+                        description: "Cotisation mensuelle (Associé 1)"
+                    },
+                    {
+                        id: "tx-2",
+                        type: "in",
+                        memberId: "m2",
+                        amount: 10000,
+                        month: monthKey,
+                        date: today,
+                        description: "Cotisation mensuelle (Associé 2)"
+                    },
+                    {
+                        id: "tx-3",
+                        type: "out",
+                        memberId: "m1",
+                        amount: 5000,
+                        month: monthKey,
+                        date: today,
+                        description: "Aide solidaire ponctuelle"
+                    }
+                ]
+            };
+        }
+
+        let appState = createInitialState();
+        let authMode = "login"; // "login" ou "activate"
+        let activeDrawerTab = "m1";
+        let confirmCallback = null;
+
+        function loadState() {
+            try {
+                const raw = window.localStorage ? window.localStorage.getItem(STORAGE_KEY) : null;
+                if (!raw) {
+                    appState = createInitialState();
+                    return;
+                }
+                const parsed = JSON.parse(raw);
+                const def = createInitialState();
+                appState = {
+                    monthlyTarget: Number(parsed.monthlyTarget) > 0 ? Number(parsed.monthlyTarget) : def.monthlyTarget,
+                    selectedMonth: parsed.selectedMonth || def.selectedMonth,
+                    txFilter: ["all", "in", "out"].includes(parsed.txFilter) ? parsed.txFilter : "all",
+                    adminCode: typeof parsed.adminCode === "string" && parsed.adminCode.trim()
+                        ? parsed.adminCode.trim()
+                        : def.adminCode,
+                    session: parsed.session && (parsed.session.role === "associé" || parsed.session.role === "administrateur")
+                        ? parsed.session
+                        : null,
+                    members: Array.isArray(parsed.members) && parsed.members.length === 3
+                        ? parsed.members.map((m, i) => ({
+                            id: m.id || def.members[i].id,
+                            lastName: m.lastName || "",
+                            firstName: m.firstName || "",
+                            phone: m.phone || "",
+                            password: m.password || "",
+                            activated: Boolean(m.activated),
+                            roleTitle: m.roleTitle || def.members[i].roleTitle,
+                            birthDate: m.birthDate || "",
+                            notes: m.notes || "",
+                            photoDataUrl: m.photoDataUrl || "",
+                            spouse: {
+                                lastName: (m.spouse && m.spouse.lastName) || "",
+                                firstName: (m.spouse && m.spouse.firstName) || "",
+                                phone: (m.spouse && m.spouse.phone) || "",
+                                birthDate: (m.spouse && m.spouse.birthDate) || "",
+                                notes: (m.spouse && m.spouse.notes) || ""
+                            },
+                            children: Array.isArray(m.children) ? m.children.map((c, ci) => ({
+                                id: c.id || `ch-${i}-${ci}-${Date.now()}`,
+                                lastName: c.lastName || "",
+                                firstName: c.firstName || "",
+                                gender: c.gender === "F" ? "F" : "M",
+                                birthDate: c.birthDate || "",
+                                notes: c.notes || ""
+                            })) : []
+                        }))
+                        : def.members,
+                    transactions: Array.isArray(parsed.transactions) ? parsed.transactions : def.transactions
+                };
+            } catch (err) {
+                console.warn("Erreur lecture localStorage :", err);
+                appState = createInitialState();
+            }
+        }
+
+        function saveState() {
+            try {
+                if (window.localStorage) {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                }
+            } catch (err) {
+                console.warn("Erreur sauvegarde localStorage :", err);
+            }
+        }
+
+        /* =====================================================================
+           UTILITAIRES D'IDENTITÉ, FORMATAGE & CONTRÔLE D'ACCÈS
+           ===================================================================== */
+        function escHTML(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function escAttr(str) {
+            return escHTML(str);
+        }
+
+        function normStr(val) {
+            return String(val ?? "").trim().toLowerCase();
+        }
+
+        function normPhone(val) {
+            return String(val ?? "").replace(/[^0-9+]/g, "").trim();
+        }
+
+        function formatFCFA(amount) {
+            const n = Number(amount) || 0;
+            return `${n.toLocaleString("fr-FR")} FCFA`;
+        }
+
+        function formatMonthLabel(monthKey) {
+            try {
+                const [y, m] = String(monthKey).split("-").map(Number);
+                const d = new Date(y, (m || 1) - 1, 1);
+                const txt = d.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+                return txt.charAt(0).toUpperCase() + txt.slice(1);
+            } catch (e) {
+                return monthKey;
+            }
+        }
+
+        function getRecentMonths(count = 6) {
+            const list = [];
+            const now = new Date();
+            for (let i = count - 1; i >= 0; i--) {
+                const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+                list.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`);
+            }
+            return list;
+        }
+
+        function isAdminSession() {
+            return Boolean(appState.session && appState.session.role === "administrateur");
+        }
+
+        function getLoggedAssociate() {
+            if (!appState.session || appState.session.role !== "associé" || !appState.session.memberId) {
+                return null;
+            }
+            return appState.members.find(m => m.id === appState.session.memberId) || null;
+        }
+
+        function hasValidSession() {
+            return isAdminSession() || Boolean(getLoggedAssociate());
+        }
+
+        function getMemberDisplayName(member, fallbackIndex = 0) {
+            if (!member) return `Associé ${fallbackIndex + 1}`;
+            const full = `${member.firstName || ""} ${member.lastName || ""}`.trim();
+            return full || (member.activated ? "Associé activé" : `Emplacement Associé #${fallbackIndex + 1}`);
+        }
+
+        function getMemberInitials(member) {
+            const f = (member && member.firstName ? member.firstName.trim()[0] : "") || "";
+            const l = (member && member.lastName ? member.lastName.trim()[0] : "") || "";
+            return (f + l).toUpperCase() || "SM";
+        }
+
+        function renderAvatar(member, sizePx = 46) {
+            if (member && member.photoDataUrl) {
+                return `<img src="${escAttr(member.photoDataUrl)}" alt="${escAttr(getMemberDisplayName(member))}" class="avatar-circle" style="width:${sizePx}px; height:${sizePx}px;" />`;
+            }
+            const fontSize = Math.max(12, Math.round(sizePx * 0.34));
+            return `<span class="avatar-circle" style="width:${sizePx}px; height:${sizePx}px; font-size:${fontSize}px;">${escHTML(getMemberInitials(member))}</span>`;
+        }
+
+        function computeAge(birthDateStr) {
+            if (!birthDateStr) return null;
+            const parts = String(birthDateStr).split("-").map(Number);
+            if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return null;
+            const today = new Date();
+            let age = today.getFullYear() - parts[0];
+            const mDiff = (today.getMonth() + 1) - parts[1];
+            if (mDiff < 0 || (mDiff === 0 && today.getDate() < parts[2])) {
+                age -= 1;
+            }
+            return age >= 0 ? age : null;
+        }
+
+        function getBirthdayCountdown(birthDateStr) {
+            if (!birthDateStr) return null;
+            const parts = String(birthDateStr).split("-").map(Number);
+            if (parts.length !== 3 || !parts[1] || !parts[2]) return null;
+
+            const now = new Date();
+            const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            let nextBday = new Date(now.getFullYear(), parts[1] - 1, parts[2]);
+            if (nextBday < todayStart) {
+                nextBday = new Date(now.getFullYear() + 1, parts[1] - 1, parts[2]);
+            }
+            const diffDays = Math.round((nextBday - todayStart) / (1000 * 60 * 60 * 24));
+            const formatted = nextBday.toLocaleDateString("fr-FR", { day: "2-digit", month: "short" });
+            return { days: diffDays, dateLabel: formatted };
+        }
+
+        /* =====================================================================
+           AUTHENTIFICATION ASSOCIÉ & ADMINISTRATEUR
+           ===================================================================== */
+        function switchAuthMode(mode) {
+            authMode = mode === "activate" ? "activate" : "login";
+            document.getElementById("tab-login").classList.toggle("active", authMode === "login");
+            document.getElementById("tab-activate").classList.toggle("active", authMode === "activate");
+            document.getElementById("auth-pass-label").textContent = authMode === "login" ? "Mot de passe" : "Définir mon mot de passe";
+            document.getElementById("auth-submit-btn").textContent = authMode === "login" ? "Se connecter" : "Activer mon profil";
+            clearAlert("auth-alert");
+        }
+
+        function togglePassField(inputId, btnEl) {
+            const inp = document.getElementById(inputId);
+            if (!inp) return;
+            const show = inp.type === "password";
+            inp.type = show ? "text" : "password";
+            btnEl.textContent = show ? "Masquer" : "Voir";
+        }
+
+        function toggleAdminBox(forceState) {
+            const box = document.getElementById("admin-form-box");
+            if (!box) return;
+            const nextOpen = typeof forceState === "boolean" ? forceState : !box.classList.contains("open");
+            box.classList.toggle("open", nextOpen);
+            clearAlert("admin-alert");
+        }
+
+        function showAlert(id, message, type = "error") {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.textContent = message;
+            el.className = `alert-msg show ${type}`;
+        }
+
+        function clearAlert(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.textContent = "";
+            el.className = "alert-msg";
+        }
+
+        function handleAssociateAuth(event) {
+            event.preventDefault();
+            clearAlert("auth-alert");
+
+            const nom = document.getElementById("auth-nom").value.trim();
+            const prenom = document.getElementById("auth-prenom").value.trim();
+            const tel = normPhone(document.getElementById("auth-tel").value);
+            const pwd = document.getElementById("auth-pass").value;
+
+            if (!nom || !prenom || !tel || !pwd) {
+                showAlert("auth-alert", "Veuillez renseigner Nom, Prénom, Numéro de téléphone et Mot de passe.", "error");
+                return;
+            }
+
+            if (authMode === "activate") {
+                // Recherche si ce profil est déjà activé avec la même identité
+                const existingSame = appState.members.find(
+                    m => m.activated &&
+                        normStr(m.lastName) === normStr(nom) &&
+                        normStr(m.firstName) === normStr(prenom) &&
+                        normPhone(m.phone) === tel
+                );
+
+                if (existingSame) {
+                    existingSame.lastName = nom;
+                    existingSame.firstName = prenom;
+                    existingSame.phone = tel;
+                    existingSame.password = pwd;
+                    existingSame.activated = true;
+                    appState.session = { role: "associé", memberId: existingSame.id };
+                    saveState();
+                    document.getElementById("auth-pass").value = "";
+                    renderShell();
+                    return;
+                }
+
+                // Sinon, prend le premier emplacement associé non encore activé
+                const freeSlot = appState.members.find(m => !m.activated);
+                if (!freeSlot) {
+                    showAlert("auth-alert", "Les 3 profils associés sont déjà activés. Utilisez 'Se connecter' avec votre profil.", "error");
+                    return;
+                }
+
+                freeSlot.lastName = nom;
+                freeSlot.firstName = prenom;
+                freeSlot.phone = tel;
+                freeSlot.password = pwd;
+                freeSlot.activated = true;
+                appState.session = { role: "associé", memberId: freeSlot.id };
+                saveState();
+                document.getElementById("auth-pass").value = "";
+                renderShell();
+                return;
+            }
+
+            // Mode "Se connecter" : correspondance stricte Nom + Prénom + Téléphone + Mot de passe
+            const matched = appState.members.find(
+                m => m.activated &&
+                    normStr(m.lastName) === normStr(nom) &&
+                    normStr(m.firstName) === normStr(prenom) &&
+                    normPhone(m.phone) === tel &&
+                    m.password === pwd
+            );
+
+            if (!matched) {
+                showAlert("auth-alert", "Identifiants incorrects ou profil non activé. Vérifiez Nom, Prénom, Téléphone et Mot de passe.", "error");
+                return;
+            }
+
+            appState.session = { role: "associé", memberId: matched.id };
+            saveState();
+            document.getElementById("auth-pass").value = "";
+            renderShell();
+        }
+
+        function handleAdminLogin() {
+            clearAlert("admin-alert");
+            const code = document.getElementById("admin-code-input").value.trim();
+            if (!code || code !== appState.adminCode) {
+                showAlert("admin-alert", "Code administrateur invalide.", "error");
+                return;
+            }
+            appState.session = { role: "administrateur" };
+            saveState();
+            document.getElementById("admin-code-input").value = "";
+            toggleAdminBox(false);
+            renderShell();
+        }
+
+        function logoutCurrentSession() {
+            appState.session = null;
+            saveState();
+            closeDrawer();
+            document.getElementById("auth-pass").value = "";
+            clearAlert("auth-alert");
+            renderShell();
+        }
+
+        /* =====================================================================
+           RENDU DE L'INTERFACE SELON LE RÔLE ('associé' OU 'administrateur')
+           ===================================================================== */
+        function renderShell() {
+            const authScreen = document.getElementById("auth-screen");
+            const appShell = document.getElementById("app-shell");
+
+            if (!hasValidSession()) {
+                appShell.style.display = "none";
+                authScreen.style.display = "flex";
+                return;
+            }
+
+            authScreen.style.display = "none";
+            appShell.style.display = "block";
+
+            const badge = document.getElementById("session-badge");
+            const banner = document.getElementById("scope-banner");
+
+            if (isAdminSession()) {
+                badge.className = "role-badge admin";
+                badge.textContent = "Admin • Vue globale";
+                banner.className = "scope-banner admin-scope";
+                banner.innerHTML = `
+                    <span><strong>Mode Administrateur :</strong> Accès complet aux 3 associés, conjoint(e)s, enfants, anniversaires, cotisations et aides solidaires.</span>
+                    <span class="pill-tag pink">Accès complet</span>
+                `;
+            } else {
+                const self = getLoggedAssociate();
+                badge.className = "role-badge";
+                badge.textContent = `Associé • ${getMemberDisplayName(self)}`;
+                banner.className = "scope-banner";
+                banner.innerHTML = `
+                    <span><strong>Mode Associé (${escHTML(getMemberDisplayName(self))}) :</strong> Vos données personnelles, familiales, anniversaires et opérations sont strictement isolés des autres associés.</span>
+                    <span class="pill-tag">Accès personnel</span>
+                `;
+            }
+
+            populateMonthSelectors();
+            syncTxFormDefaults();
+            renderKPIs();
+            renderMembersCard();
+            renderMemberSelect();
+            renderBirthdaysCard();
+            renderMonthlySvgChart();
+            renderTransactionsList();
+        }
+
+        function getScopedMembers() {
+            if (isAdminSession()) return appState.members;
+            const self = getLoggedAssociate();
+            return self ? [self] : [];
+        }
+
+        function getScopedTransactions() {
+            if (isAdminSession()) return appState.transactions;
+            const self = getLoggedAssociate();
+            if (!self) return [];
+            return appState.transactions.filter(tx => tx.memberId === self.id);
+        }
+
+        function populateMonthSelectors() {
+            const months = getRecentMonths(6);
+            if (!months.includes(appState.selectedMonth)) {
+                months.unshift(appState.selectedMonth);
+            }
+            const sel = document.getElementById("global-month-select");
+            sel.innerHTML = months.map(m => `<option value="${escAttr(m)}">${escHTML(formatMonthLabel(m))}</option>`).join("");
+            sel.value = appState.selectedMonth;
+            document.getElementById("active-month-pill").textContent = formatMonthLabel(appState.selectedMonth);
+        }
+
+        function onGlobalMonthChange(val) {
+            appState.selectedMonth = val;
+            saveState();
+            document.getElementById("active-month-pill").textContent = formatMonthLabel(val);
+            renderKPIs();
+            renderMembersCard();
+        }
+
+        function renderKPIs() {
+            const txList = getScopedTransactions();
+            const members = getScopedMembers();
+            const month = appState.selectedMonth;
+
+            const totalIn = txList.filter(t => t.type === "in").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const totalOut = txList.filter(t => t.type === "out").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const balance = totalIn - totalOut;
+
+            const monthIn = txList.filter(t => t.type === "in" && t.month === month).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const monthOut = txList.filter(t => t.type === "out" && t.month === month).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+            const target = Number(appState.monthlyTarget) || 10000;
+            const expected = target * members.length;
+            const rate = expected > 0 ? Math.min(100, Math.round((monthIn / expected) * 100)) : 0;
+
+            document.getElementById("kpi-balance").textContent = formatFCFA(balance);
+            document.getElementById("kpi-balance-sub").textContent = isAdminSession()
+                ? "Solde global de la caisse S M I - MONITEURS"
+                : "Votre solde personnel de suivi";
+
+            document.getElementById("kpi-total-in").textContent = formatFCFA(totalIn);
+            document.getElementById("kpi-month-in").textContent = `Mois sélectionné : ${formatFCFA(monthIn)}`;
+
+            document.getElementById("kpi-total-out").textContent = formatFCFA(totalOut);
+            document.getElementById("kpi-month-out").textContent = `Mois sélectionné : ${formatFCFA(monthOut)}`;
+
+            document.getElementById("kpi-rate").textContent = `${rate}%`;
+            document.getElementById("kpi-rate-sub").textContent = `Objectif : ${formatFCFA(expected)}`;
+        }
+
+        function renderMonthlySvgChart() {
+            const container = document.getElementById("svg-chart-container");
+            if (!container) return;
+
+            const months = getRecentMonths(6);
+            const txList = getScopedTransactions();
+
+            const series = months.map(m => {
+                const cotis = txList.filter(t => t.type === "in" && t.month === m).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                const aids = txList.filter(t => t.type === "out" && t.month === m).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                const parts = m.split("-");
+                const shortLabel = `${parts[1]}/${String(parts[0]).slice(-2)}`;
+                return { month: m, label: shortLabel, cotis, aids };
+            });
+
+            const maxVal = Math.max(10000, ...series.flatMap(s => [s.cotis, s.aids]));
+            const width = 540;
+            const height = 190;
+            const padLeft = 16;
+            const padRight = 16;
+            const padTop = 18;
+            const padBottom = 30;
+            const plotW = width - padLeft - padRight;
+            const plotH = height - padTop - padBottom;
+            const groupW = plotW / series.length;
+            const barW = Math.min(22, Math.max(10, groupW * 0.28));
+
+            const barsMarkup = series.map((item, idx) => {
+                const centerX = padLeft + idx * groupW + groupW / 2;
+                const hCotis = Math.round((item.cotis / maxVal) * plotH);
+                const hAids = Math.round((item.aids / maxVal) * plotH);
+                const yCotis = padTop + plotH - hCotis;
+                const yAids = padTop + plotH - hAids;
+
+                return `
+                    <g>
+                        <rect x="${centerX - barW - 2}" y="${yCotis}" width="${barW}" height="${Math.max(2, hCotis)}" rx="4" fill="#0284c7" />
+                        <rect x="${centerX + 2}" y="${yAids}" width="${barW}" height="${Math.max(2, hAids)}" rx="4" fill="#ec4899" />
+                        <text x="${centerX}" y="${height - 10}" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">${escHTML(item.label)}</text>
+                    </g>
+                `;
+            }).join("");
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${width} ${height}" width="100%" style="min-width:340px; height:auto; display:block;" role="img" aria-label="Graphique des cotisations et aides mensuelles">
+                    <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="#bae6fd" stroke-width="1.5" />
+                    ${barsMarkup}
+                </svg>
+            `;
+        }
+
+        function renderMembersCard() {
+            const container = document.getElementById("members-container");
+            const titleEl = document.getElementById("members-card-title");
+            const subEl = document.getElementById("members-card-sub");
+            const members = getScopedMembers();
+            const month = appState.selectedMonth;
+            const target = Number(appState.monthlyTarget) || 10000;
+
+            titleEl.textContent = isAdminSession() ? "Les 3 Membres Associés" : "Mon Profil d'Associé";
+            subEl.textContent = isAdminSession()
+                ? "Suivi des cotisations mensuelles et accès complet"
+                : "Votre statut de cotisation mensuelle et accès à vos paramètres";
+
+            container.innerHTML = members.map((m, idx) => {
+                const paid = appState.transactions
+                    .filter(t => t.type === "in" && t.memberId === m.id && t.month === month)
+                    .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                const isPaid = paid >= target;
+                const age = computeAge(m.birthDate);
+                const spouseLabel = m.spouse && (m.spouse.firstName || m.spouse.lastName)
+                    ? `${m.spouse.firstName || ""} ${m.spouse.lastName || ""}`.trim()
+                    : "Non renseigné";
+                const childCount = Array.isArray(m.children) ? m.children.length : 0;
+
+                return `
+                    <div class="member-box ${isPaid ? "paid" : ""}">
+                        <div class="member-top">
+                            <div class="member-identity">
+                                ${renderAvatar(m, 48)}
+                                <div>
+                                    <div class="member-name">${escHTML(getMemberDisplayName(m, idx))}</div>
+                                    <div class="member-meta">
+                                        ${escHTML(m.roleTitle || "Associé")}
+                                        ${ident ? ` • Identifiant : <strong>${escHTML(ident)}</strong>` : ""}
+                                        ${age !== null ? ` • ${age} ans` : ""}
+                                    </div>
+                                    <div class="member-meta">
+                                        Conjoint(e) : ${escHTML(spouseLabel)} • ${childCount} enfant(s)
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="pill-tag ${isPaid ? "pink" : ""}">${isPaid ? "À jour" : "En attente"}</span>
+                        </div>
+                        <div class="member-bottom">
+                            <span style="font-size:0.82rem; font-weight:700; color:var(--text-main);">
+                                Cotisé : ${formatFCFA(paid)} / ${formatFCFA(target)}
+                            </span>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                ${!isPaid ? `<button type="button" class="btn-secondary" onclick="quickContribute('${m.id}', ${Math.max(100, target - paid)})">+ Cotiser</button>` : ""}
+                                <button type="button" class="btn-pink-soft" onclick="openDrawer('${m.id}')">Paramètres</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderMemberSelect() {
+            const sel = document.getElementById("tx-member");
+            const members = getScopedMembers();
+            const prev = sel.value;
+            sel.innerHTML = members.map((m, idx) => `<option value="${escAttr(m.id)}">${escHTML(getMemberDisplayName(m, idx))}</option>`).join("");
+            if (members.some(m => m.id === prev)) {
+                sel.value = prev;
+            } else if (members[0]) {
+                sel.value = members[0].id;
+            }
+            document.getElementById("tx-member-label").textContent = isAdminSession() ? "Associé concerné" : "Votre profil associé";
+        }
+
+        function syncTxFormDefaults() {
+            const type = document.getElementById("tx-type").value;
+            const amountInput = document.getElementById("tx-amount");
+            const descInput = document.getElementById("tx-desc");
+            const dateInput = document.getElementById("tx-date");
+            if (!dateInput.value) {
+                dateInput.value = getTodayISO();
+            }
+            if (type === "in") {
+                if (!amountInput.value) amountInput.value = String(Number(appState.monthlyTarget) || 10000);
+                descInput.placeholder = "Ex: Cotisation mensuelle";
+            } else {
+                descInput.placeholder = "Ex: Aide solidaire santé, urgence familiale...";
+            }
+        }
+
+        function handleAddTransaction(event) {
+            event.preventDefault();
+            clearAlert("tx-alert");
+
+            const type = document.getElementById("tx-type").value;
+            const memberId = isAdminSession()
+                ? document.getElementById("tx-member").value
+                : (getLoggedAssociate() ? getLoggedAssociate().id : "");
+            const amount = Number(document.getElementById("tx-amount").value);
+            const date = document.getElementById("tx-date").value || getTodayISO();
+            const month = date.slice(0, 7) || appState.selectedMonth;
+            const description = document.getElementById("tx-desc").value.trim();
+
+            if (!memberId || !amount || amount <= 0) {
+                showAlert("tx-alert", "Veuillez indiquer un montant valide supérieur à 0 FCFA.", "error");
+                return;
+            }
+
+            if (type === "out") {
+                const totalIn = appState.transactions.filter(t => t.type === "in").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                const totalOut = appState.transactions.filter(t => t.type === "out").reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                const avail = totalIn - totalOut;
+                if (amount > avail) {
+                    showAlert("tx-alert", `Solde disponible insuffisant (${formatFCFA(avail)} en caisse).`, "error");
+                    return;
+                }
+            }
+
+            appState.transactions.unshift({
+                id: `tx-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+                type,
+                memberId,
+                amount,
+                month,
+                date,
+                description: description || (type === "in" ? "Cotisation mensuelle" : "Aide solidaire / Dépense")
+            });
+
+            saveState();
+            document.getElementById("tx-desc").value = "";
+            if (type === "out") document.getElementById("tx-amount").value = "";
+            showAlert("tx-alert", "Opération enregistrée avec succès.", "success");
+            renderKPIs();
+            renderMembersCard();
+            renderTransactionsList();
+        }
+
+        function quickContribute(memberId, amount) {
+            if (!isAdminSession()) {
+                const self = getLoggedAssociate();
+                if (!self || self.id !== memberId) return;
+            }
+            appState.transactions.unshift({
+                id: `tx-quick-${Date.now()}`,
+                type: "in",
+                memberId,
+                amount: Number(amount) || Number(appState.monthlyTarget) || 10000,
+                month: appState.selectedMonth,
+                date: getTodayISO(),
+                description: "Cotisation mensuelle"
+            });
+            saveState();
+            renderKPIs();
+            renderMembersCard();
+            renderMonthlySvgChart();
+            renderTransactionsList();
+        }
+
+        function quickContribute(memberId, amount) {
+            if (!isAdminSession()) {
+                const self = getLoggedAssociate();
+                if (!self || self.id !== memberId) return;
+            }
+            appState.transactions.unshift({
+                id: `tx-quick-${Date.now()}`,
+                type: "in",
+                memberId,
+                amount: Number(amount) || Number(appState.monthlyTarget) || 10000,
+                month: appState.selectedMonth,
+                date: getTodayISO(),
+                description: "Cotisation mensuelle"
+            });
+            saveState();
+            renderKPIs();
+            renderMembersCard();
+            renderMonthlySvgChart();
+            renderTransactionsList();
+        }
+
+        /* =====================================================================
+           RAPPEL AUTOMATIQUE DES ANNIVERSAIRES (FILTRÉ PAR RÔLE)
+           ===================================================================== */
+        function renderBirthdaysCard() {
+            const container = document.getElementById("bday-container");
+            const countBadge = document.getElementById("bday-count");
+            const subEl = document.getElementById("bday-sub");
+            const members = getScopedMembers();
+
+            subEl.textContent = isAdminSession()
+                ? "Tous les associés, conjoint(e)s et enfants"
+                : "Votre profil, votre conjoint(e) et vos enfants uniquement";
+
+            const entries = [];
+            members.forEach((m, idx) => {
+                const mName = getMemberDisplayName(m, idx);
+                const mInfo = getBirthdayCountdown(m.birthDate);
+                if (mInfo && mInfo.days <= 60) {
+                    const nextAge = (computeAge(m.birthDate) ?? 0) + (mInfo.days === 0 ? 0 : 1);
+                    entries.push({
+                        person: mName,
+                        relation: isAdminSession() ? "Associé(e)" : "Vous",
+                        days: mInfo.days,
+                        dateLabel: mInfo.dateLabel,
+                        age: nextAge
+                    });
+                }
+
+                if (m.spouse && m.spouse.birthDate) {
+                    const spInfo = getBirthdayCountdown(m.spouse.birthDate);
+                    if (spInfo && spInfo.days <= 60) {
+                        const spName = `${m.spouse.firstName || ""} ${m.spouse.lastName || ""}`.trim() || "Conjoint(e)";
+                        const nextAge = (computeAge(m.spouse.birthDate) ?? 0) + (spInfo.days === 0 ? 0 : 1);
+                        entries.push({
+                            person: spName,
+                            relation: isAdminSession() ? `Conjoint(e) de ${mName}` : "Conjoint(e)",
+                            days: spInfo.days,
+                            dateLabel: spInfo.dateLabel,
+                            age: nextAge
+                        });
+                    }
+                }
+
+                if (Array.isArray(m.children)) {
+                    m.children.forEach(ch => {
+                        if (!ch.birthDate) return;
+                        const chInfo = getBirthdayCountdown(ch.birthDate);
+                        if (chInfo && chInfo.days <= 60) {
+                            const chName = `${ch.firstName || ""} ${ch.lastName || ""}`.trim() || "Enfant";
+                            const nextAge = (computeAge(ch.birthDate) ?? 0) + (chInfo.days === 0 ? 0 : 1);
+                            entries.push({
+                                person: chName,
+                                relation: isAdminSession() ? `Enfant de ${mName}` : "Enfant",
+                                days: chInfo.days,
+                                dateLabel: chInfo.dateLabel,
+                                age: nextAge
+                            });
+                        }
+                    });
+                }
+            });
+
+            entries.sort((a, b) => a.days - b.days);
+            countBadge.textContent = String(entries.length);
+
+            if (entries.length === 0) {
+                container.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted);">Aucun anniversaire dans les 60 prochains jours. Ajoutez les dates de naissance dans Paramètres.</p>`;
+                return;
+            }
+
+            container.innerHTML = entries.map(item => {
+                const isToday = item.days === 0;
+                const badgeTxt = isToday
+                    ? `🎉 Aujourd'hui (${item.age} ans)`
+                    : item.days === 1
+                        ? `Demain • ${item.dateLabel}`
+                        : `Dans ${item.days} j • ${item.dateLabel}`;
+
+                return `
+                    <div class="bday-item ${isToday ? "today" : ""}">
+                        <div>
+                            <div style="font-size:0.88rem; font-weight:800; color:var(--text-main);">${escHTML(item.person)}</div>
+                            <div style="font-size:0.75rem; color:var(--text-muted);">${escHTML(item.relation)} • ${item.age} ans</div>
+                        </div>
+                        <span class="bday-badge">${escHTML(badgeTxt)}</span>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        /* =====================================================================
+           HISTORIQUE & EXPORT CSV
+           ===================================================================== */
+        function setFilter(filter) {
+            appState.txFilter = filter;
+            saveState();
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.filter === filter);
+            });
+            renderTransactionsList();
+        }
+
+        function renderTransactionsList() {
+            const container = document.getElementById("tx-list");
+            const txList = getScopedTransactions().filter(t => appState.txFilter === "all" || t.type === appState.txFilter);
+
+            if (txList.length === 0) {
+                container.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted); padding:10px 0;">Aucune opération à afficher.</p>`;
+                return;
+            }
+
+            container.innerHTML = txList.map(tx => {
+                const idx = appState.members.findIndex(m => m.id === tx.memberId);
+                const member = idx >= 0 ? appState.members[idx] : null;
+                const memberName = getMemberDisplayName(member, idx >= 0 ? idx : 0);
+                const isIn = tx.type === "in";
+
+                return `
+                    <div class="tx-item">
+                        <div class="tx-left">
+                            <span class="tx-sign ${isIn ? "in" : "out"}">${isIn ? "+" : "-"}</span>
+                            <div>
+                                <div style="font-size:0.88rem; font-weight:800; color:var(--text-main);">${escHTML(tx.description)}</div>
+                                <div style="font-size:0.75rem; color:var(--text-muted);">${escHTML(memberName)} • ${escHTML(tx.date || "")} • ${escHTML(formatMonthLabel(tx.month))}</div>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <span class="tx-amount ${isIn ? "in" : "out"}">${isIn ? "+" : "-"}${formatFCFA(tx.amount)}</span>
+                            <button type="button" class="btn-del-tx" onclick="confirmDeleteTx('${escAttr(tx.id)}')">Supprimer</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function confirmDeleteTx(txId) {
+            const tx = appState.transactions.find(t => t.id === txId);
+            if (!tx) return;
+            if (!isAdminSession()) {
+                const self = getLoggedAssociate();
+                if (!self || tx.memberId !== self.id) return;
+            }
+
+            openConfirmModal(
+                "Supprimer l'opération",
+                `Voulez-vous supprimer cette opération de ${formatFCFA(tx.amount)} (${tx.description}) ?`,
+                () => {
+                    appState.transactions = appState.transactions.filter(t => t.id !== txId);
+                    saveState();
+                    renderKPIs();
+                    renderMembersCard();
+                    renderMonthlySvgChart();
+                    renderTransactionsList();
+                }
+            );
+        }
+
+        function exportTransactionsCSV() {
+            try {
+                const rows = [["Date", "Mois", "Type", "Associé", "Description", "Montant (FCFA)"]];
+                getScopedTransactions().forEach(tx => {
+                    const idx = appState.members.findIndex(m => m.id === tx.memberId);
+                    const memberName = getMemberDisplayName(idx >= 0 ? appState.members[idx] : null, idx >= 0 ? idx : 0);
+                    rows.push([
+                        tx.date || "",
+                        tx.month || "",
+                        tx.type === "in" ? "Cotisation" : "Aide solidaire / Dépense",
+                        memberName,
+                        tx.description || "",
+                        String(Number(tx.amount) || 0)
+                    ]);
+                });
+
+                const csv = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(";")).join("\n");
+                const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `SMI-MONITEURS-${isAdminSession() ? "Admin" : "Profil"}-${appState.selectedMonth}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } catch (err) {
+                console.warn("Export CSV impossible :", err);
+            }
+        }
+
+        /* =====================================================================
+           TIROIR LATÉRAL DROIT ("PARAMÈTRES") : PROFIL, CONJOINT(E), ENFANTS
+           ===================================================================== */
+        function openDrawer(preferredMemberId = null) {
+            if (!hasValidSession()) return;
+
+            if (isAdminSession()) {
+                activeDrawerTab = preferredMemberId && appState.members.some(m => m.id === preferredMemberId)
+                    ? preferredMemberId
+                    : appState.members[0].id;
+            } else {
+                const self = getLoggedAssociate();
+                activeDrawerTab = self ? self.id : appState.members[0].id;
+            }
+
+            renderDrawerTabs();
+            renderDrawerContent();
+            document.getElementById("drawer-backdrop").classList.add("open");
+            document.getElementById("settings-drawer").classList.add("open");
+            document.getElementById("settings-drawer").setAttribute("aria-hidden", "false");
+        }
+
+        function closeDrawer() {
+            document.getElementById("drawer-backdrop").classList.remove("open");
+            document.getElementById("settings-drawer").classList.remove("open");
+            document.getElementById("settings-drawer").setAttribute("aria-hidden", "true");
+        }
+
+        function saveAndCloseDrawer() {
+            saveState();
+            renderShell();
+            closeDrawer();
+        }
+
+        function renderDrawerTabs() {
+            const tabsEl = document.getElementById("drawer-tabs");
+            if (!isAdminSession()) {
+                const self = getLoggedAssociate();
+                tabsEl.innerHTML = `<button type="button" class="drawer-tab active">Mon Profil &amp; Famille (${escHTML(getMemberDisplayName(self))})</button>`;
+                return;
+            }
+
+            const mTabs = appState.members.map((m, idx) => {
+                const active = activeDrawerTab === m.id ? "active" : "";
+                return `<button type="button" class="drawer-tab ${active}" onclick="selectDrawerTab('${escAttr(m.id)}')">${escHTML(getMemberDisplayName(m, idx))}</button>`;
+            }).join("");
+
+            const adminTab = `<button type="button" class="drawer-tab ${activeDrawerTab === "admin-cfg" ? "active" : ""}" onclick="selectDrawerTab('admin-cfg')">Réglages Admin</button>`;
+            tabsEl.innerHTML = mTabs + adminTab;
+        }
+
+        function selectDrawerTab(tabId) {
+            activeDrawerTab = tabId;
+            renderDrawerTabs();
+            renderDrawerContent();
+        }
+
+        function renderDrawerContent() {
+            const body = document.getElementById("drawer-body");
+
+            if (activeDrawerTab === "admin-cfg" && isAdminSession()) {
+                body.innerHTML = `
+                    <div class="drawer-section">
+                        <div class="drawer-sec-title">Paramètres de la Caisse (Administrateur)</div>
+                        <div>
+                            <label class="field-label" for="cfg-target">Cotisation mensuelle cible par associé (FCFA)</label>
+                            <input id="cfg-target" type="number" min="100" step="100" class="input-control" value="${Number(appState.monthlyTarget) || 10000}" onchange="onTargetChange(this.value)" />
+                        </div>
+                    </div>
+
+                    <div class="drawer-section pink">
+                        <div class="drawer-sec-title">Code d'accès Administrateur</div>
+                        <div>
+                            <label class="field-label" for="cfg-admin-code">Mot de passe administrateur</label>
+                            <div class="password-box">
+                                <input id="cfg-admin-code" type="password" class="input-control" value="${escAttr(appState.adminCode)}" oninput="onAdminCodeChange(this.value)" />
+                                <button type="button" class="btn-toggle-pass" onclick="togglePassField('cfg-admin-code', this)">Voir</button>
+                            </div>
+                        </div>
+                        <div style="padding-top:6px;">
+                            <button type="button" class="btn-pink-soft" onclick="confirmResetAll()">Réinitialiser toutes les données</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const member = isAdminSession()
+                ? (appState.members.find(m => m.id === activeDrawerTab) || appState.members[0])
+                : getLoggedAssociate();
+
+            if (!member) return;
+
+            const mAge = computeAge(member.birthDate);
+            const spAge = member.spouse ? computeAge(member.spouse.birthDate) : null;
+            const children = Array.isArray(member.children) ? member.children : [];
+
+            const childrenMarkup = children.length === 0
+                ? `<p style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:8px;">Aucun enfant inscrit. Cliquez sur « + Ajouter un enfant ».</p>`
+                : children.map((ch, cIdx) => {
+                    const chAge = computeAge(ch.birthDate);
+                    return `
+                        <div class="child-box">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                                <span style="font-size:0.8rem; font-weight:800; color:var(--sky-800);">
+                                    Enfant #${cIdx + 1}${chAge !== null ? ` • ${chAge} ans` : ""}
+                                </span>
+                                <button type="button" class="btn-del-tx" onclick="deleteChild('${escAttr(member.id)}', '${escAttr(ch.id)}')">Supprimer</button>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div>
+                                    <label class="field-label">Nom</label>
+                                    <input type="text" class="input-control" value="${escAttr(ch.lastName)}" placeholder="Nom" oninput="updateChildField('${escAttr(member.id)}', '${escAttr(ch.id)}', 'lastName', this.value)" />
+                                </div>
+                                <div>
+                                    <label class="field-label">Prénom</label>
+                                    <input type="text" class="input-control" value="${escAttr(ch.firstName)}" placeholder="Prénom" oninput="updateChildField('${escAttr(member.id)}', '${escAttr(ch.id)}', 'firstName', this.value)" />
+                                </div>
+                            </div>
+
+                            <div class="form-row-2">
+                                <div>
+                                    <label class="field-label">Date de naissance</label>
+                                    <input type="date" class="input-control" value="${escAttr(ch.birthDate)}" onchange="updateChildField('${escAttr(member.id)}', '${escAttr(ch.id)}', 'birthDate', this.value, true)" />
+                                </div>
+                                <div>
+                                    <label class="field-label">Sexe / Remarques</label>
+                                    <div style="display:flex; gap:6px;">
+                                        <select class="select-control" style="max-width:110px;" onchange="updateChildField('${escAttr(member.id)}', '${escAttr(ch.id)}', 'gender', this.value)">
+                                            <option value="M" ${ch.gender === "M" ? "selected" : ""}>Garçon</option>
+                                            <option value="F" ${ch.gender === "F" ? "selected" : ""}>Fille</option>
+                                        </select>
+                                        <input type="text" class="input-control" value="${escAttr(ch.notes)}" placeholder="École, classe..." oninput="updateChildField('${escAttr(member.id)}', '${escAttr(ch.id)}', 'notes', this.value)" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+            body.innerHTML = `
+                <!-- 1. PROFIL DE L'ASSOCIÉ -->
+                <div class="drawer-section">
+                    <div class="drawer-sec-title">1. Profil de l'Associé</div>
+
+                    <div class="photo-bar">
+                        ${renderAvatar(member, 64)}
+                        <div style="display:flex; flex-direction:column; gap:6px;">
+                            <label class="btn-secondary" style="display:inline-flex; align-items:center; justify-content:center; cursor:pointer;">
+                                <span>Choisir photo de profil</span>
+                                <input type="file" accept="image/*" style="display:none;" onchange="handleMemberPhoto(event, '${escAttr(member.id)}')" />
+                            </label>
+                            ${member.photoDataUrl ? `<button type="button" class="btn-pink-soft" onclick="clearMemberPhoto('${escAttr(member.id)}')">Retirer la photo</button>` : ""}
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label class="field-label">Nom de famille</label>
+                            <input type="text" class="input-control" value="${escAttr(member.lastName)}" placeholder="Ex: Ahouandjinou" oninput="updateMemberProp('${escAttr(member.id)}', 'lastName', this.value, true)" />
+                        </div>
+                        <div>
+                            <label class="field-label">Premier prénom</label>
+                            <input type="text" class="input-control" value="${escAttr(member.firstName)}" placeholder="Ex: Juscal" oninput="updateMemberProp('${escAttr(member.id)}', 'firstName', this.value, true)" />
+                        </div>
+                    </div>
+
+                    <div style="background:#ffffff; border:1px solid var(--sky-200); border-radius:var(--radius-sm); padding:9px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                        <span style="font-size:0.78rem; font-weight:700; color:var(--text-muted);">Identifiant de connexion (Initiale du nom + Prénom) :</span>
+                        <strong style="font-size:0.9rem; font-weight:900; color:var(--sky-800);">${escHTML(getMemberIdentifier(member) || "—")}</strong>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label class="field-label">Mot de passe (optionnel / au choix)</label>
+                            <div class="password-box">
+                                <input id="drawer-pwd-${escAttr(member.id)}" type="password" class="input-control" value="${escAttr(member.password)}" placeholder="Facultatif (laisser vide si non souhaité)" oninput="updateMemberProp('${escAttr(member.id)}', 'password', this.value)" />
+                                <button type="button" class="btn-toggle-pass" onclick="togglePassField('drawer-pwd-${escAttr(member.id)}', this)">Voir</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="field-label">Téléphone (contact facultatif, hors connexion)</label>
+                            <input type="tel" class="input-control" value="${escAttr(member.phone)}" placeholder="Optionnel" oninput="updateMemberProp('${escAttr(member.id)}', 'phone', this.value)" />
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label class="field-label">Numéro de téléphone</label>
+                            <input type="tel" class="input-control" value="${escAttr(member.phone)}" placeholder="+229 97 00 00 00" oninput="updateMemberProp('${escAttr(member.id)}', 'phone', this.value)" />
+                        </div>
+                        <div>
+                            <label class="field-label">Mot de passe</label>
+                            <div class="password-box">
+                                <input id="drawer-pwd-${escAttr(member.id)}" type="password" class="input-control" value="${escAttr(member.password)}" placeholder="Mot de passe" oninput="updateMemberProp('${escAttr(member.id)}', 'password', this.value)" />
+                                <button type="button" class="btn-toggle-pass" onclick="togglePassField('drawer-pwd-${escAttr(member.id)}', this)">Voir</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label class="field-label">Date de naissance${mAge !== null ? ` (${mAge} ans)` : ""}</label>
+                            <input type="date" class="input-control" value="${escAttr(member.birthDate)}" onchange="updateMemberProp('${escAttr(member.id)}', 'birthDate', this.value, true)" />
+                        </div>
+                        <div>
+                            <label class="field-label">Rôle / Titre</label>
+                            <input type="text" class="input-control" value="${escAttr(member.roleTitle)}" placeholder="Rôle" oninput="updateMemberProp('${escAttr(member.id)}', 'roleTitle', this.value)" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="field-label">Notes / Informations complémentaires</label>
+                        <input type="text" class="input-control" value="${escAttr(member.notes)}" placeholder="Adresse, fonction, remarques..." oninput="updateMemberProp('${escAttr(member.id)}', 'notes', this.value)" />
+                    </div>
+                </div>
+
+                <!-- 2. CONJOINT / CONJOINTE -->
+                <div class="drawer-section pink">
+                    <div class="drawer-sec-title">2. Conjoint / Conjointe</div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label class="field-label">Nom du conjoint(e)</label>
+                            <input type="text" class="input-control" value="${escAttr(member.spouse ? member.spouse.lastName : "")}" placeholder="Nom" oninput="updateSpouseProp('${escAttr(member.id)}', 'lastName', this.value)" />
+                        </div>
+                        <div>
+                            <label class="field-label">Prénom du conjoint(e)</label>
+                            <input type="text" class="input-control" value="${escAttr(member.spouse ? member.spouse.firstName : "")}" placeholder="Prénom" oninput="updateSpouseProp('${escAttr(member.id)}', 'firstName', this.value)" />
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label class="field-label">Date de naissance${spAge !== null ? ` (${spAge} ans)` : ""}</label>
+                            <input type="date" class="input-control" value="${escAttr(member.spouse ? member.spouse.birthDate : "")}" onchange="updateSpouseProp('${escAttr(member.id)}', 'birthDate', this.value, true)" />
+                        </div>
+                        <div>
+                            <label class="field-label">Téléphone</label>
+                            <input type="tel" class="input-control" value="${escAttr(member.spouse ? member.spouse.phone : "")}" placeholder="Téléphone" oninput="updateSpouseProp('${escAttr(member.id)}', 'phone', this.value)" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="field-label">Notes</label>
+                        <input type="text" class="input-control" value="${escAttr(member.spouse ? member.spouse.notes : "")}" placeholder="Profession, remarques..." oninput="updateSpouseProp('${escAttr(member.id)}', 'notes', this.value)" />
+                    </div>
+                </div>
+
+                <!-- 3. ENFANTS -->
+                <div class="drawer-section">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                        <div class="drawer-sec-title">3. Enfants (${children.length})</div>
+                        <button type="button" class="btn-secondary" onclick="addNewChild('${escAttr(member.id)}')">+ Ajouter un enfant</button>
+                    </div>
+                    <div class="form-stack">${childrenMarkup}</div>
+                </div>
+            `;
+        }
+
+        function canEditMember(memberId) {
+            if (isAdminSession()) return true;
+            const self = getLoggedAssociate();
+            return Boolean(self && self.id === memberId);
+        }
+
+        function updateMemberProp(memberId, prop, value, refreshDrawer = false) {
+            if (!canEditMember(memberId)) return;
+            const member = appState.members.find(m => m.id === memberId);
+            if (!member) return;
+            member[prop] = value;
+            if (prop === "lastName" || prop === "firstName" || prop === "phone" || prop === "password") {
+                if (member.lastName.trim() && member.firstName.trim() && normPhone(member.phone) && member.password) {
+                    member.activated = true;
+                }
+            }
+            saveState();
+            renderShell();
+            if (refreshDrawer) renderDrawerContent();
+        }
+
+        function updateSpouseProp(memberId, prop, value, refreshDrawer = false) {
+            if (!canEditMember(memberId)) return;
+            const member = appState.members.find(m => m.id === memberId);
+            if (!member) return;
+            if (!member.spouse) member.spouse = { lastName: "", firstName: "", phone: "", birthDate: "", notes: "" };
+            member.spouse[prop] = value;
+            saveState();
+            renderBirthdaysCard();
+            renderMembersCard();
+            if (refreshDrawer) renderDrawerContent();
+        }
+
+        function addNewChild(memberId) {
+            if (!canEditMember(memberId)) return;
+            const member = appState.members.find(m => m.id === memberId);
+            if (!member) return;
+            if (!Array.isArray(member.children)) member.children = [];
+            member.children.push({
+                id: `ch-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+                lastName: member.lastName || "",
+                firstName: "",
+                gender: "M",
+                birthDate: "",
+                notes: ""
+            });
+            saveState();
+            renderDrawerContent();
+            renderMembersCard();
+        }
+
+        function updateChildField(memberId, childId, prop, value, refreshDrawer = false) {
+            if (!canEditMember(memberId)) return;
+            const member = appState.members.find(m => m.id === memberId);
+            if (!member || !Array.isArray(member.children)) return;
+            const child = member.children.find(c => c.id === childId);
+            if (!child) return;
+            child[prop] = value;
+            saveState();
+            renderBirthdaysCard();
+            if (refreshDrawer) renderDrawerContent();
+        }
+
+        function deleteChild(memberId, childId) {
+            if (!canEditMember(memberId)) return;
+            const member = appState.members.find(m => m.id === memberId);
+            if (!member || !Array.isArray(member.children)) return;
+            member.children = member.children.filter(c => c.id !== childId);
+            saveState();
+            renderDrawerContent();
+            renderBirthdaysCard();
+            renderMembersCard();
+        }
+
+        function handleMemberPhoto(event, memberId) {
+            if (!canEditMember(memberId)) return;
+            const file = event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            const member = appState.members.find(m => m.id === memberId);
+            if (!member) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const img = new Image();
+                img.onload = function () {
+                    try {
+                        const canvas = document.createElement("canvas");
+                        const maxDim = 220;
+                        let w = img.width || maxDim;
+                        let h = img.height || maxDim;
+                        if (w > h && w > maxDim) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else if (h >= w && h > maxDim) {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        member.photoDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+                    } catch (err) {
+                        member.photoDataUrl = e.target.result || "";
+                    }
+                    saveState();
+                    renderDrawerContent();
+                    renderMembersCard();
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearMemberPhoto(memberId) {
+            if (!canEditMember(memberId)) return;
+            const member = appState.members.find(m => m.id === memberId);
+            if (!member) return;
+            member.photoDataUrl = "";
+            saveState();
+            renderDrawerContent();
+            renderMembersCard();
+        }
+
+        function onTargetChange(val) {
+            if (!isAdminSession()) return;
+            const num = Number(val);
+            if (num > 0) {
+                appState.monthlyTarget = num;
+                saveState();
+                renderKPIs();
+                renderMembersCard();
+            }
+        }
+
+        function onAdminCodeChange(val) {
+            if (!isAdminSession()) return;
+            const trimmed = String(val || "").trim();
+            if (trimmed.length >= 4) {
+                appState.adminCode = trimmed;
+                saveState();
+            }
+        }
+
+        /* =====================================================================
+           MODALE DE CONFIRMATION
+           ===================================================================== */
+        function openConfirmModal(title, message, onConfirm) {
+            confirmCallback = onConfirm;
+            document.getElementById("confirm-title").textContent = title;
+            document.getElementById("confirm-text").textContent = message;
+            document.getElementById("confirm-modal").classList.add("open");
+        }
+
+        function closeConfirmModal() {
+            confirmCallback = null;
+            document.getElementById("confirm-modal").classList.remove("open");
+        }
+
+        function confirmResetAll() {
+            if (!isAdminSession()) return;
+            openConfirmModal(
+                "Réinitialiser l'application",
+                "Voulez-vous rétablir les données initiales de S M I - MONITEURS ? (Votre session administrateur restera active).",
+                () => {
+                    const fresh = createInitialState();
+                    fresh.session = { role: "administrateur" };
+                    appState = fresh;
+                    saveState();
+                    renderShell();
+                    renderDrawerContent();
+                }
+            );
+        }
+
+        document.getElementById("confirm-yes-btn").addEventListener("click", function () {
+            const cb = confirmCallback;
+            closeConfirmModal();
+            if (typeof cb === "function") cb();
+        });
+
+        /* =====================================================================
+           INITIALISATION
+           ===================================================================== */
+        (function init() {
+            loadState();
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.filter === appState.txFilter);
+            });
+            renderShell();
+        })();
+    </script>
+</body>
+</html>
